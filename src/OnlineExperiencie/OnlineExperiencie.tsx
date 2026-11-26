@@ -51,7 +51,7 @@ function OnlineExperiencie() {
                 </button>
 
                 <p className="online-buy-p">
-                  cria o teu batom, gloss labial ou lip oil
+                  cria o teu batom ou gloss labial
                   <br />
                   personalizado diretamente de casa
                 </p>
