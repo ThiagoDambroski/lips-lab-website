@@ -1,8 +1,13 @@
 import batomImage from "../assets/tironds-campaign/tironds-6323.webp";
 import glossImage from "../assets/tironds-campaign/tironds-6260.webp";
 import packImage from "../assets/tironds-campaign/tironds-6382.webp";
+import queixaCrimeImage from "../assets/miranda-queixa-crime/queixa-crime-catarina.webp";
+import mirandaPackImage from "../assets/miranda-pack/pack-catarina.webp";
 
-export type MirandaProductId = "gloss" | "batom" | "pack";
+export const QUEIXA_CRIME_PRICE = 25.99;
+export const MIRANDA_PACK_PRICE = 54.99;
+
+export type MirandaProductId = "gloss" | "batom" | "pack" | "queixa-crime" | "miranda-pack";
 
 export type MirandaProduct = {
   id: MirandaProductId;
@@ -15,6 +20,24 @@ export type MirandaProduct = {
 };
 
 export const mirandaProducts: MirandaProduct[] = [
+  {
+    id: "queixa-crime",
+    title: "Batom + Bolsa",
+    collectionName: "“Queixa Crime”",
+    price: QUEIXA_CRIME_PRICE,
+    image: queixaCrimeImage,
+    imageAlt: "Catarina Miranda com o batom vermelho Queixa Crime da Lips Lab x Tiironds",
+    description: "Batom vermelho mate Queixa Crime, com bolsa incluída, da edição Lips Lab x Tiironds.",
+  },
+  {
+    id: "miranda-pack",
+    title: "2 Batons + Lip Gloss",
+    collectionName: "Pack | Catarina Miranda",
+    price: MIRANDA_PACK_PRICE,
+    image: mirandaPackImage,
+    imageAlt: "Catarina Miranda apresenta o pack com dois batons e um lip gloss da edição Lips Lab x Tiironds",
+    description: "Pack com os batons Queixa Crime e Nude Perseguição e o lip gloss Beijinhos à Prima.",
+  },
   {
     id: "batom",
     title: "Batom",

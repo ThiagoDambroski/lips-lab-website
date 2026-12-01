@@ -1,5 +1,6 @@
 export type ProductExtraCount = 0 | 1 | 2 | 3 | 4 | 5;
-export type TirondsShopifyProductId = "batom" | "gloss" | "pack";
+export type TirondsShopifyProductId = "batom" | "gloss" | "pack" | "queixa-crime" | "miranda-pack";
+export type MirandaPackCharmsCount = 0 | 1 | 2;
 
 export const PRODUCTS_SHOPIFY_CART_BASE_URL = "https://lips-lab.myshopify.com/cart";
 
@@ -22,6 +23,12 @@ export const PRODUCTS_VARIANT_IDS = {
   },
 } as const;
 
+export const MIRANDA_PACK_SHOPIFY_VARIANT_IDS = {
+  0: "51435274109185",
+  1: "51435274141953",
+  2: "51435274174721",
+} as const;
+
 export const TIRONDS_SHOPIFY_PRODUCTS = {
   batom: {
     productId: "9346890137857",
@@ -38,6 +45,16 @@ export const TIRONDS_SHOPIFY_PRODUCTS = {
     defaultVariantId: "50298974535937",
     charmsVariantId: "50298974503169",
   },
+  "queixa-crime": {
+    productId: "9822876893441",
+    defaultVariantId: "51435173576961",
+    charmsVariantId: "51435173544193",
+  },
+  "miranda-pack": {
+    productId: "9822925848833",
+    defaultVariantId: MIRANDA_PACK_SHOPIFY_VARIANT_IDS[0],
+    charmsVariantId: MIRANDA_PACK_SHOPIFY_VARIANT_IDS[1],
+  },
 } as const;
 
 export function getTirondsShopifyCartTarget(productId: TirondsShopifyProductId, hasCharms = false) {
@@ -49,6 +66,14 @@ export function getTirondsShopifyCartTarget(productId: TirondsShopifyProductId, 
   return {
     shopifyProductId: product.productId,
     shopifyVariantId,
+    shopifyExcludedVariantIds: [],
+  };
+}
+
+export function getMirandaPackShopifyCartTarget(charmsCount: MirandaPackCharmsCount) {
+  return {
+    shopifyProductId: TIRONDS_SHOPIFY_PRODUCTS["miranda-pack"].productId,
+    shopifyVariantId: MIRANDA_PACK_SHOPIFY_VARIANT_IDS[charmsCount],
     shopifyExcludedVariantIds: [],
   };
 }

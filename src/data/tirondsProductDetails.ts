@@ -51,3 +51,24 @@ export const TIRONDS_GLOSS_DETAILS: TirondsProductDetails = {
   ingredients:
     "Composition: Hydrogenated Polybutene, Octyldodecyl Stearoyl Stearate, Ricinus Communis (Castor) Seed Oil, Cera Microcristallina (Microcrystalline Wax), Myristyl Lactate, Polyethylene, Ozokerite Wax, Caprylyl Glycol, Lonicera Caprifolium (Honeysuckle) Extract, Lonicera Japonica (Honeysuckle) Extract, Tocopherol (Vitamin E), Camellia Sinensis Leaf Extract, Triacetin, Crème Brûlée Flavor, Caprylic/Capric Triglyceride, Simmondsia Chinensis (Jojoba) Seed Oil, Helianthus Annuus (Sunflower) Seed Oil, Ascorbyl Palmitate (Vitamin C).",
 };
+
+export const QUEIXA_CRIME_DETAILS: TirondsProductDetails = {
+  label: "BATOM",
+  name: "Queixa Crime + Bolsa",
+  fullDescription: [
+    "Perfeito para quem gosta de marcar a diferença, expressar a sua personalidade e transformar um simples batom numa verdadeira afirmação de confiança, atitude e poder.",
+    "Queixa Crime é muito mais do que um batom vermelho. É uma expressão de ousadia, feminilidade e determinação, criada para quem gosta de se destacar e deixar a sua marca por onde passa.",
+    "A sua fórmula de acabamento mate, alta pigmentação e longa duração proporciona uma cor vermelha intensa, com elevada fixação e um resultado sofisticado. A textura seca e firme favorece um acabamento definido, enquanto os aditivos suavizantes ajudam a proporcionar uma sensação mais confortável e a manter os lábios suaves durante a utilização.",
+    "Enriquecida com vitamina E, a fórmula combina intensidade e cuidado, incluindo ainda FPS 8, para uma proteção solar adicional dos lábios. E porque são os pequenos detalhes que tornam cada produto especial, o seu aroma de trufa de framboesa acrescenta uma combinação irresistível de notas doces e frutadas, proporcionando uma experiência sensorial envolvente a cada aplicação.",
+    "Para completar esta experiência, cada batom Queixa Crime inclui uma elegante bolsa, perfeita para o guardar, proteger e transportar para qualquer lugar. Um acessório especial que acompanha o batom e acrescenta um toque de charme e exclusividade. A cor da bolsa é sortida, tornando cada conjunto uma surpresa.",
+    "Um vermelho que não passa despercebido.",
+  ],
+  safety: "AVISO: APENAS PARA USO EXTERNO.",
+  usage: [
+    "Aplicar generosamente nos lábios limpos e secos, sempre que necessário;",
+    "Pode ser utilizado sozinho para um efeito nutritivo e acabamento natural.",
+    "Pode ser aplicado antes do batom para suavizar e proteger os lábios.",
+  ],
+  usageFooter: "Para um efeito reparador intensivo e conforto prolongado, aplicar uma camada mais espessa à noite antes de deitar.",
+  ingredients: "Cetyl Acetate, Acetylated Lanolin Alcohol, Lanolin Oil, Euphorbia Cerifera (Candelilla) Wax, Ethylhexyl Palmitate, Ozokerite Wax, Ricinus Communis (Castor) Seed Oil, Stearalkonium Hectorite, Propylene Carbonate, Cetyl Ricinoleate, Caprylic/Capric Triglyceride, Silica, Polymethyl Methacrylate, Copernicia Cerifera (Carnauba) Wax, Lanolin, Cera Microcristallina (Microcrystalline) Wax, Propylene Glycol Dicaprylate/Dicaprate, Paraffin Wax, Myristyl Lactate, Polyethylene, Caprylyl Glycol, Natural Fragrance, Tocopherol (Vitamin E), Caprylic/Capric Triglyceride, Simmondsia Chinensis (Jojoba) Seed Oil, Triticum Vulgare (Wheat) Germ Oil, Tocopherol (Vitamin E), Ascorbyl Palmitate (Vitamin C), Ricinus Communis (Castor) Seed Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Persea Gratissima (Avocado) Oil.",
+};

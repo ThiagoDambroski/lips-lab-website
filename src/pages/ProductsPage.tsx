@@ -345,7 +345,21 @@ function ProductsPage() {
     const details = [
       { label: "Edição", value: "Lips Lab x Tiironds" },
       { label: "Produto", value: product.collectionName.replace(/[“”]/g, "") },
-      ...(product.id === "pack"
+      ...(product.id === "queixa-crime"
+        ? [
+            { label: "Bolsa", value: "Incluída (cor sortida)" },
+            { label: "Aroma", value: "Trufa de framboesa" },
+            { label: "Charms", value: "Não" },
+          ]
+        : product.id === "miranda-pack"
+        ? [
+            { label: "Batom 1", value: "Queixa Crime" },
+            { label: "Batom 2", value: "Nude Perseguição" },
+            { label: "Lip Gloss", value: "Beijinhos à Prima" },
+            { label: "Charms no batom", value: "Não" },
+            { label: "Charms no lip gloss", value: "Não" },
+          ]
+        : product.id === "pack"
         ? [
             { label: "Batom", value: "Nude Perseguição" },
             { label: "Lip Gloss", value: "Beijinhos à Prima" },
@@ -364,7 +378,11 @@ function ProductsPage() {
         ? "Nude Perseguição — Batom"
         : product.id === "gloss"
           ? "Beijinhos à Prima — Lip Gloss"
-          : "Combo Nude Perseguição + Beijinhos à Prima",
+          : product.id === "queixa-crime"
+            ? "Queixa Crime + Bolsa — Batom"
+            : product.id === "miranda-pack"
+              ? "Pack Catarina Miranda — 2 Batons + Lip Gloss"
+              : "Combo Nude Perseguição + Beijinhos à Prima",
       quantity: 1,
       unitPrice: product.price,
       ...shopifyTarget,

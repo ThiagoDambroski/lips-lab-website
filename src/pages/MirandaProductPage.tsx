@@ -4,6 +4,7 @@ import { getMirandaProduct } from "../data/mirandaProducts";
 import TirondsBatomPage from "./TirondsBatomPage";
 import TirondsComboPage from "./TirondsComboPage";
 import TirondsGlossPage from "./TirondsGlossPage";
+import QueixaCrimePage from "./QueixaCrimePage";
 import "../styles/products-page/index.css";
 
 export default function MirandaProductPage() {
@@ -21,5 +22,9 @@ export default function MirandaProductPage() {
       return <TirondsBatomPage />;
     case "pack":
       return <TirondsComboPage />;
+    case "queixa-crime":
+      return <QueixaCrimePage />;
+    case "miranda-pack":
+      return <TirondsComboPage key={product.id} variant="miranda" />;
   }
 }
