@@ -11,7 +11,7 @@ export default function TermsPage() {
       <p>
         <strong>1.º</strong> Estas condições gerais de venda são acordadas entre a Kokonut
         Lips Lab LDA, com sede na Rua Amélia Rey Colaço N14E, número de identificação fiscal
-        515 770 728 e contacto +351 932 484 010, doravante designada por “Lipslab“ e as
+        515 770 728 e contacto +351 938 046 401, doravante designada por “Lipslab“ e as
         pessoas que desejem efetuar compras através do website https://lips-lab.com/#/terms
         doravante designadas por “Utilizador”.
       </p>
