@@ -63,8 +63,16 @@ const originalItems: ComboItem[] = [
   { id: "gloss", label: "LIP GLOSS: “BEIJINHOS À PRIMA”", details: TIRONDS_GLOSS_DETAILS },
 ];
 
+const mirandaPackQueixaDetails: TirondsProductDetails = {
+  ...QUEIXA_CRIME_DETAILS,
+  name: "Queixa Crime",
+  fullDescription: QUEIXA_CRIME_DETAILS.fullDescription.filter(
+    (paragraph) => !paragraph.includes("elegante bolsa"),
+  ),
+};
+
 const mirandaItems: ComboItem[] = [
-  { id: "queixa-crime", label: "BATOM: “QUEIXA CRIME”", details: QUEIXA_CRIME_DETAILS },
+  { id: "queixa-crime", label: "BATOM: “QUEIXA CRIME”", details: mirandaPackQueixaDetails },
   ...originalItems,
 ];
 
