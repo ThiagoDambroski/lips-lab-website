@@ -1,5 +1,5 @@
 import { CART_STORAGE_KEY } from "../constants/cartConfig";
-import { GIFT_OPTION_LABEL_BY_OPTION, PRICE_BY_GIFT_OPTION, VARIANT_BY_GIFT_OPTION, giftOptions } from "../../GiftCard/constants/giftCardOptions";
+import { DIGITAL_VARIANT_BY_GIFT_OPTION, GIFT_OPTION_LABEL_BY_OPTION, PRICE_BY_GIFT_OPTION, VARIANT_BY_GIFT_OPTION, giftOptions } from "../../GiftCard/constants/giftCardOptions";
 import { buildCartDescription } from "./cartItems";
 import { readJsonStorage, writeJsonStorage } from "../../utils/storage";
 import type { CartItem, CartItemInput } from "./cartTypes";
@@ -36,7 +36,9 @@ function synchronizeGiftPrice(item: CartItem): CartItem {
   if (item.source !== "gift-card") return item;
 
   const option = giftOptions.find((giftOption) =>
-    String(VARIANT_BY_GIFT_OPTION[giftOption]) === item.shopifyVariantId,
+    String(VARIANT_BY_GIFT_OPTION[giftOption]) === item.shopifyVariantId ||
+    (DIGITAL_VARIANT_BY_GIFT_OPTION[giftOption] !== null &&
+      DIGITAL_VARIANT_BY_GIFT_OPTION[giftOption] === item.shopifyVariantId),
   );
 
   if (!option) return item;

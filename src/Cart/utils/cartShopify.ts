@@ -1,4 +1,5 @@
 import { SHOPIFY_SHOP_URL } from "../../config/site";
+import { DIGITAL_VARIANT_BY_GIFT_OPTION } from "../../GiftCard/constants/giftCardOptions";
 import type { CartItem } from "./cartTypes";
 
 const STOREFRONT_API_VERSION = "2026-07";
@@ -119,7 +120,28 @@ async function resolveShopifyVariantId(item: CartItem) {
   return getNumericShopifyId(variant.id);
 }
 
+export function hasEmailVoucher(items: CartItem[]): boolean {
+  return items.some((item) =>
+    item.source === "gift-card" &&
+    item.details.some((detail) => detail.label === "Entrega pretendida" && detail.value.startsWith("Envio por e-mail")),
+  );
+}
+
+function assertValidEmailVoucherVariants(items: CartItem[]) {
+  const configuredVariantIds = new Set(
+    Object.values(DIGITAL_VARIANT_BY_GIFT_OPTION).filter((value): value is string => Boolean(value)),
+  );
+
+  for (const item of items) {
+    if (!hasEmailVoucher([item])) continue;
+    if (!item.shopifyVariantId || !configuredVariantIds.has(item.shopifyVariantId)) {
+      throw new Error("O voucher por e-mail ainda não está configurado no Shopify. Remove-o do carrinho e seleciona entrega física ou levantamento.");
+    }
+  }
+}
+
 async function resolveShopifyItems(items: CartItem[]): Promise<ShopifyReadyCartItem[]> {
+  assertValidEmailVoucherVariants(items);
   return Promise.all(
     items.map(async (item) => ({
       ...item,

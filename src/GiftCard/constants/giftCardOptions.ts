@@ -8,6 +8,13 @@ export const VARIANT_BY_GIFT_OPTION: Record<GiftOption, number> = {
 };
 
 
+export const DIGITAL_VARIANT_BY_GIFT_OPTION: Record<GiftOption, string | null> = {
+  single: "51518044078337",
+  pack: "51518044111105",
+  experienceGiftBox: null,
+  packGiftBox: null,
+};
+
 export const PRICE_BY_GIFT_OPTION: Record<GiftOption, number> = {
   single: 55,
   pack: 99,

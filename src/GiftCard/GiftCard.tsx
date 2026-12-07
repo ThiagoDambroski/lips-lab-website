@@ -5,7 +5,7 @@ import giftCardImg from "../assets/giftBox.png";
 import giftBanner from "../assets/giftBoxBanner.png";
 import GiftOptionSelector from "./components/GiftOptionSelector";
 import GiftPersonalizationModal from "./components/GiftPersonalizationModal";
-import { formatGiftPrice, GIFT_OPTION_LABEL_BY_OPTION, PRICE_BY_GIFT_OPTION, VARIANT_BY_GIFT_OPTION, type GiftOption } from "./constants/giftCardOptions";
+import { DIGITAL_VARIANT_BY_GIFT_OPTION, formatGiftPrice, GIFT_OPTION_LABEL_BY_OPTION, PRICE_BY_GIFT_OPTION, VARIANT_BY_GIFT_OPTION, type GiftOption } from "./constants/giftCardOptions";
 import type { GiftProperties } from "./utils/giftShopify";
 import { addCartItem } from "../Cart/utils/cartStorage";
 import { buildCartDescription } from "../Cart/utils/cartItems";
@@ -24,6 +24,9 @@ function GiftCard() {
   const [giftProps, setGiftProps] = useState<GiftProperties>({
     de: "",
     para: "",
+    deliveryMethod: "physical",
+    emailDestination: "buyer",
+    recipientEmail: "",
   });
 
   const confirmBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -31,12 +34,31 @@ function GiftCard() {
   const closeModal = useCallback(() => setIsModalOpen(false), []);
   const openModal = useCallback(() => setIsModalOpen(true), []);
 
+  const handleSelectOption = (option: GiftOption) => {
+    setSelected(option);
+    if (!DIGITAL_VARIANT_BY_GIFT_OPTION[option]) {
+      setGiftProps((current) => ({
+        ...current,
+        deliveryMethod: "physical",
+        emailDestination: "buyer",
+        recipientEmail: "",
+      }));
+    }
+  };
+
   const variantId = useMemo(() => VARIANT_BY_GIFT_OPTION[selected], [selected]);
+  const digitalVariantId = DIGITAL_VARIANT_BY_GIFT_OPTION[selected];
+  const isEmailAvailable = Boolean(digitalVariantId);
   const selectedLabel = useMemo(() => GIFT_OPTION_LABEL_BY_OPTION[selected], [selected]);
 
   const isDeFilled = useMemo(() => giftProps.de.trim().length > 0, [giftProps.de]);
   const isParaFilled = useMemo(() => giftProps.para.trim().length > 0, [giftProps.para]);
-  const isConfirmDisabled = useMemo(() => isDeFilled !== isParaFilled, [isDeFilled, isParaFilled]);
+  const requiresRecipientEmail = giftProps.deliveryMethod === "email" && giftProps.emailDestination === "recipient";
+  const recipientEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(giftProps.recipientEmail.trim());
+  const isConfirmDisabled =
+    isDeFilled !== isParaFilled ||
+    (requiresRecipientEmail && !recipientEmailValid) ||
+    (giftProps.deliveryMethod === "email" && !isEmailAvailable);
 
   useBodyScrollLock(isModalOpen, closeModal);
 
@@ -48,10 +70,29 @@ function GiftCard() {
   const handleConfirm = () => {
     if (isConfirmDisabled) return;
 
+    const selectedShopifyVariantId =
+      giftProps.deliveryMethod === "email" ? digitalVariantId : String(variantId);
+    if (!selectedShopifyVariantId) return;
+
     const details = [
       { label: "Opção", value: selectedLabel },
       { label: "De", value: giftProps.de.trim() || "Não preenchido" },
       { label: "Para", value: giftProps.para.trim() || "Não preenchido" },
+      {
+        label: "Entrega pretendida",
+        value: giftProps.deliveryMethod === "email" ? "Envio por e-mail (manual, até 48 horas)" : "Entrega física ou levantamento",
+      },
+      ...(giftProps.deliveryMethod === "email"
+        ? [
+            {
+              label: "Enviar voucher para",
+              value: giftProps.emailDestination === "recipient" ? "Destinatário" : "Comprador (e-mail do checkout)",
+            },
+            ...(giftProps.emailDestination === "recipient"
+              ? [{ label: "E-mail do destinatário", value: giftProps.recipientEmail.trim() }]
+              : []),
+          ]
+        : []),
     ];
 
     addCartItem({
@@ -59,7 +100,7 @@ function GiftCard() {
       name: "Cartão-presente Lips Lab",
       quantity: 1,
       unitPrice: PRICE_BY_GIFT_OPTION[selected],
-      shopifyVariantId: String(variantId),
+      shopifyVariantId: selectedShopifyVariantId,
       details,
       description: buildCartDescription(details),
     });
@@ -94,7 +135,7 @@ Os cartões-presente só podem ser utilizados na nossa loja física em Lisboa.`}
               groupName={groupName}
               selected={selected}
               selectedLabel={selectedLabel}
-              onChange={setSelected}
+              onChange={handleSelectOption}
               onBuyClick={openModal}
             />
           </div>
@@ -116,18 +157,24 @@ Os cartões-presente só podem ser utilizados na nossa loja física em Lisboa.`}
             <h2 className="gift-terms__title">ENTREGA</h2>
 
             <p className="gift-terms__text">
-              Após a compra, será enviado um cartão-presente digital por e-mail para si ou para o destinatário do
-              presente.
-              <br />
-              Não o encontra? Verifique a pasta de Spam/Lixo ou envie-nos um e-mail para lipslab.co@gmail.com.
+              Caso selecione a opção de envio por e-mail, receberá o seu voucher digital no prazo máximo de 48 horas
+              após a compra, podendo optar por recebê-lo ou enviá-lo diretamente ao destinatário do presente.
             </p>
 
-            <p className="gift-terms__text">Pode receber o seu cartão-presente de três formas:</p>
+            <p className="gift-terms__text">
+              Não o encontra? Verifique a pasta de Spam/Lixo ou entre em contacto connosco através do e-mail
+              lipslab.co@gmail.com.
+            </p>
+
+            <p className="gift-terms__text">
+              As experiências sem caixa presente podem ser enviadas por e-mail. As experiências com caixa presente
+              estão disponíveis para entrega física ou levantamento na loja.
+            </p>
 
             <ul className="gift-terms__list">
-              <li>Digitalmente por e-mail, para si ou diretamente para quem deseja surpreender;</li>
-              <li>Entrega física em casa (portes de envio aplicados);</li>
-              <li>Levantamento na nossa loja física, na Rua Amélia Rey Colaço, 14E — Lisboa.</li>
+              <li>Envio digital por e-mail (sem caixa presente): no prazo máximo de 48 horas, para si ou diretamente para quem deseja surpreender;</li>
+              <li>Entrega física em casa: com portes de envio aplicados;</li>
+              <li>Levantamento na nossa loja física: na Rua Amélia Rey Colaço, 14E — Lisboa.</li>
             </ul>
           </div>
 
@@ -135,10 +182,14 @@ Os cartões-presente só podem ser utilizados na nossa loja física em Lisboa.`}
             <h2 className="gift-terms__title">TERMOS DE UTILIZAÇÃO</h2>
 
             <p className="gift-terms__text">
-              Os cartões-presente da Lips Lab podem ser adquiridos online e enviados diretamente para o destinatário
-              que escolher, desde que este possua um endereço de e-mail válido. Também pode optar por receber o cartão e
-              oferecê-lo como preferir, digitalmente, fisicamente em casa (com portes adicionais) ou levantando-o na
-              nossa loja.
+              Os cartões-presente sem caixa presente podem ser adquiridos online e enviados por e-mail, no prazo máximo
+              de 48 horas após a compra, para si ou diretamente para o destinatário que escolher, desde que este possua
+              um endereço de e-mail válido.
+            </p>
+
+            <p className="gift-terms__text">
+              Pode também optar por receber o cartão-presente em formato físico, através de entrega em casa (com portes
+              de envio adicionais) ou levantamento na nossa loja física.
             </p>
 
             <div className="gift-terms__values">
@@ -150,8 +201,8 @@ Os cartões-presente só podem ser utilizados na nossa loja física em Lisboa.`}
             </div>
 
             <p className="gift-terms__text">
-              Após a compra, o destinatário receberá um e-mail no prazo máximo de 24 horas, informando que recebeu um
-              cartão-presente da Lips Lab, válido para utilização na nossa loja física:
+              Na opção de envio digital, o cartão-presente será preparado e enviado manualmente por e-mail no prazo máximo
+              de 48 horas após a compra. O cartão é válido para utilização na nossa loja física:
             </p>
 
             <div className="gift-terms__address">
@@ -188,6 +239,7 @@ Os cartões-presente só podem ser utilizados na nossa loja física em Lisboa.`}
             giftProps={giftProps}
             confirmBtnRef={confirmBtnRef}
             isConfirmDisabled={isConfirmDisabled}
+            isEmailAvailable={isEmailAvailable}
             onChange={setGiftProps}
             onClose={closeModal}
             onConfirm={handleConfirm}

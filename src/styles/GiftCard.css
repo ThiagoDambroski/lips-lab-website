@@ -361,6 +361,8 @@
 .gift-modal__card {
   width: 100%;
   max-width: 560px;
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
   border-radius: 22px;
   padding: 18px 18px 16px;
   background: #ffffff;
@@ -436,7 +438,8 @@
   color: #111;
 }
 
-.gift-modal__field input {
+.gift-modal__field input,
+.gift-modal__field select {
   width: 100%;
   border-radius: 14px;
   border: 1.6px solid rgba(0, 0, 0, 0.22);
@@ -450,7 +453,8 @@
   transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease, -webkit-box-shadow 0.15s ease, -webkit-transform 0.15s ease;
 }
 
-.gift-modal__field input:focus-visible {
+.gift-modal__field input:focus-visible,
+.gift-modal__field select:focus-visible {
   border-color: rgba(233, 81, 156, 0.85);
   -webkit-box-shadow: 0 0 0 4px rgba(233, 81, 156, 0.18);
           box-shadow: 0 0 0 4px rgba(233, 81, 156, 0.18);

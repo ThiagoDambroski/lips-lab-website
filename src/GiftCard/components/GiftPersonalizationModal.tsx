@@ -8,6 +8,7 @@ type GiftPersonalizationModalProps = {
   giftProps: GiftProperties;
   confirmBtnRef: RefObject<HTMLButtonElement | null>;
   isConfirmDisabled: boolean;
+  isEmailAvailable: boolean;
   onChange: (props: GiftProperties) => void;
   onClose: () => void;
   onConfirm: () => void;
@@ -19,6 +20,7 @@ export default function GiftPersonalizationModal({
   giftProps,
   confirmBtnRef,
   isConfirmDisabled,
+  isEmailAvailable,
   onChange,
   onClose,
   onConfirm,
@@ -56,7 +58,7 @@ export default function GiftPersonalizationModal({
         </div>
 
         <p id={descriptionId} className="sr-only">
-          Preenche os dados opcionais do cartão-presente.
+          Preenche os dados do cartão-presente e seleciona como pretendes recebê-lo.
         </p>
 
         <div className="gift-modal__form">
@@ -81,6 +83,52 @@ export default function GiftPersonalizationModal({
               autoComplete="off"
             />
           </label>
+
+          {isEmailAvailable && (
+            <label className="gift-modal__field">
+              <span>Entrega do cartão-presente</span>
+              <select
+                value={giftProps.deliveryMethod}
+                onChange={(event) => onChange({ ...giftProps, deliveryMethod: event.target.value as GiftProperties["deliveryMethod"] })}
+              >
+                <option value="physical">Entrega física ou levantamento (no checkout)</option>
+                <option value="email">Envio por e-mail (até 48 horas)</option>
+              </select>
+            </label>
+          )}
+
+          {isEmailAvailable && giftProps.deliveryMethod === "email" && (
+            <>
+              <label className="gift-modal__field">
+                <span>Para que e-mail devemos enviar?</span>
+                <select
+                  value={giftProps.emailDestination}
+                  onChange={(event) => onChange({ ...giftProps, emailDestination: event.target.value as GiftProperties["emailDestination"] })}
+                >
+                  <option value="buyer">Para mim (e-mail utilizado no checkout)</option>
+                  <option value="recipient">Diretamente para o destinatário</option>
+                </select>
+              </label>
+
+              {giftProps.emailDestination === "recipient" && (
+                <label className="gift-modal__field">
+                  <span>E-mail do destinatário</span>
+                  <input
+                    type="email"
+                    value={giftProps.recipientEmail}
+                    onChange={(event) => onChange({ ...giftProps, recipientEmail: event.target.value })}
+                    placeholder="exemplo@email.com"
+                    autoComplete="email"
+                    required
+                  />
+                </label>
+              )}
+
+              <p className="gift-modal__subtitle">
+                O voucher será preparado e enviado manualmente no prazo máximo de 48 horas após a compra.
+              </p>
+            </>
+          )}
         </div>
 
         <div className="gift-modal__actions">
