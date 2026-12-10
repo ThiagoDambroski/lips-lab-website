@@ -27,8 +27,8 @@ export const homeSteps: HomeStep[] = [
   },
   {
     id: 3,
-    title: "Adiciona o aroma e essência",
-    description: "Escolhe o aroma e a essência que dão uma personalidade única à tua criação.",
+    title: "Escolhe o aroma",
+    description: "Escolhe o aroma que dá uma personalidade única à tua criação.",
   },
   {
     id: 4,

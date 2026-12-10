@@ -145,7 +145,7 @@ function ColorsSelection({
     setWeights({});
 
     setDoItYourSelf(true);
-    if(type === "oil"){
+    if(type === "batom"){
       setStep(1);
     }else{
       setStep(0);
@@ -180,7 +180,7 @@ function ColorsSelection({
 
     setIsFromAutomatic(true);
     setDoItYourSelf(true);
-    if(type === "oil"){
+    if(type === "batom"){
       setStep(1);
     }else{
       setStep(0);

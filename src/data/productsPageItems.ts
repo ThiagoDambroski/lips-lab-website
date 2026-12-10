@@ -27,7 +27,7 @@ export const productsPageItems: ProductsPageProduct[] = [
     displayTitle: "Cria o teu Lip Gloss personalizado",
     basePrice: 19,
     description:
-      "Bálsamo labial com cor, hidratante e nutritivo, com acabamento brilhante, que hidrata, suaviza e protege os lábios de forma imediata.",
+      "Gloss labial personalizável, com acabamento brilhante e hidratante.",
     image: glossImage,
     textureImage: glossTexture,
     imageAlt: "Lip gloss Lips Lab personalizado",

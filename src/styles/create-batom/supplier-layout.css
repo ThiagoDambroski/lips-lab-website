@@ -1,0 +1,348 @@
+.main-color-selection .main-color-back.supplier-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: clamp(18px, 2.5vw, 40px);
+  padding: clamp(24px, 3vw, 48px) clamp(16px, 4vw, 68px);
+  min-height: min(660px, 76vh);
+}
+.main-color-selection .supplier-step-3:has(> .item-display-2),
+.main-color-selection .supplier-step-4:has(> .item-display-2) {
+  grid-template-columns: minmax(0, 24fr) minmax(0, 76fr);
+}
+.supplier-step > .item-display-2 {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+}
+.supplier-step > .item-display-2 :is(.item-img-2-color-wrapper, .item-batom-wrapper) {
+  --supplier-preview-width: min(20vw, 320px, 30vh);
+  width: var(--supplier-preview-width);
+  height: calc(var(--supplier-preview-width) * 1.75);
+  aspect-ratio: 4 / 7;
+  flex: none;
+}
+.supplier-step > .item-display-2 .item-img-2-create {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.supplier-step > .item-display-2 .item-color-fill {
+  height: 51.4286%;
+}
+.supplier-step :is(.title-button, .continue-button, .texture-selection-section-button, .adtive-container > button) {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 14px clamp(22px, 3vw, 48px);
+  font-size: clamp(18px, 2vw, 30px);
+  line-height: 1.15;
+  font-family: "ApercuPro", Arial, sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: center;
+}
+.supplier-step :is(.continue-button, .texture-selection-section-button, .adtive-container > button) {
+  min-width: min(100%, 210px);
+  font-size: clamp(16px, 1.5vw, 23px);
+  box-shadow: 0 5px 12px #a8234b25;
+}
+.supplier-step .texture-selection-section,
+.supplier-step .adtive-section {
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  width: min(100%, 1320px);
+  gap: clamp(24px, 4vw, 64px);
+  padding: 0;
+  align-items: center;
+  justify-items: center;
+  overflow: visible;
+}
+.supplier-step .texture-selection-section > img,
+.supplier-step .adtive-section > .adtive-hero-image {
+  width: min(100%, 480px) !important;
+  max-height: 52vh;
+  object-fit: contain;
+  margin: 0;
+}
+.supplier-step .texture-selection-section > div,
+.supplier-step .adtive-section .adtive-container {
+  width: min(100%, 600px);
+  padding: 0;
+  gap: clamp(18px, 2vw, 30px);
+}
+.supplier-step .texture-selection-section ul,
+.supplier-step .adtive-section .adtive-container ul {
+  width: 100%;
+  max-width: 600px;
+  padding: clamp(20px, 2.5vw, 36px);
+  border-radius: clamp(24px, 3vw, 42px);
+  gap: 18px;
+}
+.supplier-step .texture-selection-section ul li.base-option-li {
+  width: 100%;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+.supplier-step .texture-selection-section ul li.base-option-li .base-option-text {
+  width: 100%;
+  gap: 9px;
+  text-align: center;
+}
+.supplier-step .texture-selection-section ul li.base-option-li strong {
+  width: 100%;
+  background: #ec84a1;
+  color: #fff;
+  border-radius: 999px;
+  min-height: 46px;
+  display: grid;
+  place-items: center;
+  padding: 12px 30px;
+  font-size: clamp(16px, 1.6vw, 23px);
+  line-height: 1.2;
+}
+.supplier-step .texture-selection-section ul li.base-option-li.is-active strong { background: #c41123; }
+.supplier-step .texture-selection-section ul li.base-option-li p {
+  color: #b51a4c;
+  font-size: clamp(13px, 1.18vw, 17px);
+  line-height: 1.4;
+  text-align: center;
+  max-width: 44ch;
+  padding: 0 8px;
+  overflow-wrap: normal;
+}
+.supplier-step .texture-selection-section ul .base-info-btn {
+  right: 7px;
+  top: 0;
+  transform: none;
+  height: 26px;
+  width: 26px;
+}
+.supplier-step .texture-selection-section ul .base-info-btn img { margin: 0; }
+.supplier-step .glitter-section {
+  display: grid;
+  grid-template-columns: minmax(0, 30fr) minmax(0, 70fr);
+  width: 100%;
+  max-width: 1040px;
+  gap: clamp(18px, 2vw, 32px);
+  align-items: center;
+  position: static;
+}
+.supplier-step .glitter-intro { width: 100%; margin: 0; align-self: center; }
+.supplier-step .glitter-intro h2 {
+  width: 100%;
+  padding: 0;
+  font-size: clamp(16px, 1.6vw, 23px);
+  line-height: 1.4;
+  text-align: center;
+}
+.supplier-step .supplier-glitter-flow {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 2vw, 28px);
+}
+.supplier-step .gliter-container {
+  width: 100%;
+  height: auto;
+  align-self: center;
+  padding: clamp(18px, 2vw, 32px);
+  border-radius: clamp(24px, 3vw, 42px);
+  gap: 12px;
+}
+.supplier-step .glliter-selection-div { min-width: 0; }
+.supplier-step .glliter-selection-div h2 { font-size: clamp(18px, 1.6vw, 25px); }
+.supplier-step .glliter-selection-div ul {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px 7px;
+  margin: 8px 0 0;
+}
+.supplier-step .glliter-selection-div ul li {
+  min-width: 0;
+  padding: 3px;
+  cursor: pointer;
+  border-radius: 10px;
+  gap: 4px;
+}
+.supplier-step .glliter-selection-div ul li[aria-pressed="true"] { background: #ffe4ed; }
+.supplier-step .glliter-selection-div ul li img {
+  width: min(100%, 58px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.supplier-step .glliter-selection-div ul li[aria-pressed="true"] img { outline: 2px solid #c41123; outline-offset: 2px; }
+.supplier-step .glliter-selection-div ul li p { font-size: clamp(12px, 1vw, 15px); font-weight: 700; }
+.supplier-step .taste-section {
+  width: min(100%, 960px);
+  min-width: 0;
+  padding: 0;
+  gap: clamp(16px, 2vw, 28px);
+}
+.supplier-step .supplier-aroma-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.supplier-step .supplier-aroma-header .title-button { flex: 0 0 auto; }
+.supplier-step .supplier-aroma-header .span-botom { font-size: clamp(13px, 1.1vw, 17px); line-height: 1.35; }
+.supplier-step .taste-section .taste-container {
+  width: 100%;
+  padding: clamp(18px, 2.5vw, 34px);
+  border-radius: clamp(24px, 3vw, 42px);
+}
+.supplier-step .taste-section .taste-container .taste-options-smell {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px 8px;
+}
+.supplier-step .taste-section .taste-container li {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 4px 0;
+  gap: 7px;
+  justify-content: flex-start;
+}
+.supplier-step .taste-section .taste-container li div.taste-smell-icon-shell {
+  --aroma-icon-size: clamp(44px, 4.8vw, 72px);
+  width: var(--aroma-icon-size);
+  height: var(--aroma-icon-size);
+  position: relative;
+  flex: none;
+  aspect-ratio: 1;
+  max-width: 100%;
+  padding: 0;
+}
+.supplier-step .taste-section .taste-container li div img.taste-smell-icon {
+  width: 65% !important;
+  height: 65% !important;
+  flex: none;
+  object-fit: contain;
+}
+.supplier-step .taste-section .taste-container li div.taste-smell-icon-shell .taste-info-button { top: 0; right: 0; }
+.supplier-step .taste-section .taste-container li p {
+  min-height: 2.4em;
+  margin: 0;
+  font-size: clamp(12px, 1vw, 16px);
+  line-height: 1.2;
+  font-style: italic;
+  text-align: center;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.supplier-step .taste-section .aditive-button-container { width: 100%; align-items: flex-start; }
+.supplier-step .adtive-section .adtive-container ul {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+}
+.supplier-step .adtive-section .adtive-container ul li {
+  grid-column: span 2;
+  width: 100%;
+  height: auto;
+  min-height: 155px;
+  padding: 14px 12px;
+  border-radius: 24px;
+  justify-content: center;
+  gap: 8px;
+}
+.supplier-step .adtive-section .adtive-container ul li:last-child { grid-column: 2 / span 2; }
+.supplier-step .adtive-section .adtive-container ul li > img { width: 56px; height: 56px; margin: 0; }
+.supplier-step .adtive-section .adtive-container ul li p { font-size: clamp(12px, 1.1vw, 15px); line-height: 1.2; }
+.supplier-step .supplier-additive-description {
+  color: #fff;
+  text-transform: none;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(12px, 1vw, 15px);
+  text-align: center;
+  line-height: 1.35;
+}
+.supplier-step .adtive-section .adtive-container ul li button.taste-info-button {
+  top: 5px !important;
+  right: 5px !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+}
+.supplier-step .adtive-section .adtive-container ul li button.taste-info-button .taste-info-symbol { font-size: 15px; }
+@media (min-width: 761px) and (max-width: 1100px) {
+  .main-color-selection .supplier-step-3:has(> .item-display-2) { grid-template-columns: minmax(0, 22fr) minmax(0, 78fr); }
+  .supplier-step .glitter-section { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .supplier-step .glitter-intro h2 br { display: none; }
+  .supplier-step .supplier-aroma-header { flex-wrap: wrap; gap: 8px; }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .supplier-step .taste-section .taste-container .taste-options-smell { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .main-color-selection .main-color-back.supplier-step { grid-template-columns: minmax(0, 1fr); padding: 24px 14px 32px; }
+  .supplier-step .texture-selection-section,
+  .supplier-step .adtive-section,
+  .supplier-step .glitter-section { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .supplier-step .texture-selection-section > img,
+  .supplier-step .adtive-section > .adtive-hero-image { width: min(70%, 280px) !important; max-height: 220px; }
+  .supplier-step > .item-display-2 :is(.item-img-2-color-wrapper, .item-batom-wrapper) { --supplier-preview-width: min(42vw, 135px); }
+  .supplier-step .glitter-intro h2 { font-size: 16px; }
+  .supplier-step .glitter-intro h2 br { display: none; }
+  .supplier-step .glliter-selection-div ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .supplier-step .supplier-aroma-header { flex-direction: column; text-align: center; gap: 10px; }
+  .supplier-step .taste-section .taste-container .taste-options-smell { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 4px; }
+  .supplier-step .taste-section .taste-container li p { font-size: 12px; max-width: 10ch; }
+  .supplier-step .taste-section .taste-container li div.taste-smell-icon-shell { --aroma-icon-size: 52px; }
+  .supplier-step .taste-section .aditive-button-container { align-items: center; }
+  .supplier-step .adtive-section .adtive-container ul { padding: 14px; }
+  .supplier-step .adtive-section .adtive-container ul li { padding: 12px 8px; min-height: 154px; }
+}
+@media (max-width: 360px) {
+  .supplier-step .taste-section .taste-container .taste-options-smell { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1101px) and (max-height: 900px) {
+  .main-color-selection .main-color-back.supplier-step-3,
+  .main-color-selection .main-color-back.supplier-step-4 {
+    padding-block: 24px;
+  }
+  .supplier-step-3 .supplier-glitter-flow { gap: 18px; }
+  .supplier-step-3 .gliter-container { padding: 18px 24px; gap: 12px; }
+  .supplier-step-3 .glliter-selection-div ul li img { width: min(100%, 54px); }
+  .supplier-step-4 .taste-section { gap: 18px; }
+  .supplier-step-4 .taste-section .taste-container { padding-block: 22px; }
+}
+
+@media (max-width: 1100px) {
+  .supplier-step .taste-section .taste-container li div.taste-smell-icon-shell .taste-info-button,
+  .supplier-step .adtive-section .adtive-container ul li button.taste-info-button {
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+    min-height: 24px !important;
+    max-width: 24px !important;
+    max-height: 24px !important;
+  }
+  .supplier-step .taste-section .taste-container li div.taste-smell-icon-shell .taste-info-button {
+    top: 0;
+    right: 0;
+  }
+  .supplier-step .taste-info-button .taste-info-symbol { font-size: 15px; }
+  .supplier-step .glitter-title .glitter-info-btn { width: 36px; height: 36px; }
+  .supplier-step .glitter-info-close { width: 44px; height: 44px; }
+  .supplier-step .glitter-info-card { height: 100dvh; padding-top: 60px; overflow-y: auto; }
+  .supplier-step .glitter-info-title { font-size: clamp(24px, 5vw, 36px); overflow-wrap: anywhere; }
+  .supplier-step .glitter-info-body p { font-size: clamp(16px, 2.4vw, 20px); }
+  .supplier-step .glitter-lightbox { width: min(calc(100% - 24px), 440px); max-height: 100dvh; overflow-y: auto; padding: 16px; }
+  .supplier-step .glitter-lightbox-circle { width: min(55vmin, 240px); }
+  .supplier-step .glitter-lightbox-name { font-size: 18px; color: #c41123; margin-top: 10px; }
+  .supplier-step .glitter-lightbox-btns { flex-wrap: wrap; gap: 10px; }
+  .supplier-step .glitter-lightbox-btn { min-height: 44px; }
+}
+@media (max-width: 360px) {
+  .supplier-step .glliter-selection-div ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

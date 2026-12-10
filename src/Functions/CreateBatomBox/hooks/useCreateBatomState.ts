@@ -2,7 +2,6 @@ import { useCallback, useState, type Dispatch, type SetStateAction } from "react
 import type {
   AdditivesOptions,
   BaseOptions,
-  EsenceOptions,
   SmelltOptions,
   TypesOptions,
 } from "../Types";
@@ -21,7 +20,6 @@ export type CreateBatomState = {
   baseSelected: BaseOptions;
   smell: SmelltOptions;
   aditive: AdditivesOptions[];
-  esence: EsenceOptions;
   boxText: string;
   boxFont: string;
   boxImage: string;
@@ -31,7 +29,6 @@ export type CreateBatomState = {
 export type CreateBatomActions = {
   setPaletteOptions: Dispatch<SetStateAction<ColorOption[] | null>>;
   setStep: Dispatch<SetStateAction<number>>;
-  setType: Dispatch<SetStateAction<TypesOptions>>;
   setDoItYourSelf: Dispatch<SetStateAction<boolean | undefined>>;
   setSelectedColor: Dispatch<SetStateAction<string | undefined>>;
   setMixSelected: Dispatch<SetStateAction<string[]>>;
@@ -40,7 +37,6 @@ export type CreateBatomActions = {
   setBaseSelected: Dispatch<SetStateAction<BaseOptions>>;
   setSmell: Dispatch<SetStateAction<SmelltOptions>>;
   setAditive: Dispatch<SetStateAction<AdditivesOptions[]>>;
-  setEsence: Dispatch<SetStateAction<EsenceOptions>>;
   setBoxText: Dispatch<SetStateAction<string>>;
   setBoxFont: Dispatch<SetStateAction<string>>;
   setBoxImage: Dispatch<SetStateAction<string>>;
@@ -63,7 +59,6 @@ export function useCreateBatomState(typeInput: TypesOptions): {
   const [baseSelected, setBaseSelected] = useState<BaseOptions>("none");
   const [smell, setSmell] = useState<SmelltOptions>("none");
   const [aditive, setAditive] = useState<AdditivesOptions[]>([]);
-  const [esence, setEsence] = useState<EsenceOptions>("none");
   const [boxText, setBoxText] = useState<string>("");
   const [boxFont, setBoxFont] = useState<string>(DEFAULT_BOX_FONT);
   const [boxImage, setBoxImage] = useState<string>("none");
@@ -78,7 +73,6 @@ export function useCreateBatomState(typeInput: TypesOptions): {
     setGlitterSelected(null);
     setBaseSelected("none");
     setAditive([]);
-    setEsence("none");
     setBoxText("");
     setBoxFont(DEFAULT_BOX_FONT);
     setBoxImage("none");
@@ -101,7 +95,6 @@ export function useCreateBatomState(typeInput: TypesOptions): {
       baseSelected,
       smell,
       aditive,
-      esence,
       boxText,
       boxFont,
       boxImage,
@@ -110,7 +103,6 @@ export function useCreateBatomState(typeInput: TypesOptions): {
     actions: {
       setPaletteOptions,
       setStep,
-      setType,
       setDoItYourSelf,
       setSelectedColor,
       setMixSelected,
@@ -119,7 +111,6 @@ export function useCreateBatomState(typeInput: TypesOptions): {
       setBaseSelected,
       setSmell,
       setAditive,
-      setEsence,
       setBoxText,
       setBoxFont,
       setBoxImage,

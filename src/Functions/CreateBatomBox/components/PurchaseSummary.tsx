@@ -2,14 +2,13 @@ import type { CSSProperties } from "react";
 import type {
   AdditivesOptions,
   BaseOptions,
-  EsenceOptions,
   SmelltOptions,
   TypesOptions,
 } from "../Types";
 import type { ProductConfig } from "../constants/productConfig";
 import { CREATE_BATOM_PRICE } from "../constants/productConfig";
 import { findSymbolImage } from "../constants/symbolOptions";
-import { resolveEssenceIcon, resolveSmellIcon } from "../constants/tasteAssets";
+import { baseGloss } from "../data/builderOptions";
 import PurchaseSummaryItem from "./PurchaseSummaryItem";
 import logoLibs from "../../../assets/logo.png";
 
@@ -26,13 +25,12 @@ export type PurchaseSummaryProps = {
   baseSelected: BaseOptions;
   smell: SmelltOptions;
   aditive: AdditivesOptions[];
-  esence: EsenceOptions;
+  batomFormat: string;
   boxText: string;
   boxImage: string;
   glitterOptions: ImageOption[];
   additiveOptions: ImageOption[];
   smellOptions: ImageOption[];
-  allEsence: ImageOption[];
   onEditStep: (step: number) => void;
   onEditColor: () => void;
   onFinishPurchase: () => void;
@@ -46,13 +44,12 @@ function PurchaseSummary({
   baseSelected,
   smell,
   aditive,
-  esence,
+  batomFormat,
   boxText,
   boxImage,
   glitterOptions,
   additiveOptions,
   smellOptions,
-  allEsence,
   onEditStep,
   onEditColor,
   onFinishPurchase,
@@ -61,9 +58,7 @@ function PurchaseSummary({
   const firstAdditive = aditive[0] ?? null;
   const firstAdditiveObj = additiveOptions.find((additive) => additive.id === firstAdditive);
   const selectedSmellObj = smellOptions.find((option) => option.id === smell);
-  const selectedEssenceObj = allEsence.find((option) => option.id === esence);
-  const smellIcon = smell !== "none" ? resolveSmellIcon(smell, selectedSmellObj?.img) : undefined;
-  const essenceIcon = esence !== "none" ? resolveEssenceIcon(esence, selectedEssenceObj?.img) : undefined;
+  const smellIcon = selectedSmellObj?.img;
 
   const renderCustomizationSummary = () => {
     const symbolImage = findSymbolImage(boxImage);
@@ -90,38 +85,35 @@ function PurchaseSummary({
           <p>Antes de adicionares ao carrinho, confirma se está tudo correto.</p>
         </div>
 
-        <ul className={["create-batom-summary__list", "purchase-summary", productConfig.summaryClassName ?? ""].filter(Boolean).join(" ")}>
-          {type !== "oil" && (
-            <PurchaseSummaryItem label="base" onEdit={() => onEditStep(0)}>
-              <p>{baseSelected === "none" ? "none" : baseSelected}</p>
+        <ul className="create-batom-summary__list purchase-summary">
+          {type === "gloss" && (
+            <PurchaseSummaryItem label="base" contentClassName="summary-base" onEdit={() => onEditStep(0)}>
+              <p>{baseGloss.find((item) => item.id === baseSelected)?.name ?? "none"}</p>
             </PurchaseSummaryItem>
           )}
 
           <PurchaseSummaryItem
             label="cor"
+            contentClassName="summary-color"
             onEdit={onEditColor}
             contentStyle={{ "--swatch": selectedColor } as CSSProperties}
           />
 
-          <PurchaseSummaryItem label="pigmento" onEdit={() => onEditStep(3)}>
+          <PurchaseSummaryItem label="brilho" contentClassName="summary-glitter" onEdit={() => onEditStep(3)}>
             {selectedGlitterObj ? <img src={selectedGlitterObj.img} alt=""  decoding="async"  loading="lazy" /> : <p>none</p>}
           </PurchaseSummaryItem>
 
-          <PurchaseSummaryItem label="SABOR" onEdit={() => onEditStep(4)}>
-            <div className="smell-esence">{smellIcon ? <img src={smellIcon} alt=""  decoding="async"  loading="lazy" /> : <p>none</p>}</div>
+          <PurchaseSummaryItem label="AROMA" contentClassName="summary-aroma" onEdit={() => onEditStep(4)}>
+            <div className="smell-esence">{smellIcon ? <img src={smellIcon} alt={smell} decoding="async" loading="lazy" /> : <p>none</p>}</div>
           </PurchaseSummaryItem>
 
-          <PurchaseSummaryItem label="ESSÊNCIA" onEdit={() => onEditStep(4)}>
-            <div className="smell-esence">
-              {essenceIcon ? <img src={essenceIcon} alt=""  decoding="async"  loading="lazy" /> : <p>none</p>}
-            </div>
-          </PurchaseSummaryItem>
-
-          <PurchaseSummaryItem label="aditivo" onEdit={() => onEditStep(5)}>
+          <PurchaseSummaryItem label="aditivo" contentClassName="summary-additive" onEdit={() => onEditStep(5)}>
             {firstAdditiveObj ? <img src={firstAdditiveObj.img} alt=""  decoding="async"  loading="lazy" /> : <p>none</p>}
           </PurchaseSummaryItem>
 
-          <PurchaseSummaryItem label="PERSONALIZAÇÃO" onEdit={() => onEditStep(6)} contentClassName="last-step">
+          {type === "batom" && <PurchaseSummaryItem label="TEXTURA" contentClassName="summary-base" onEdit={() => onEditStep(7)}><p>{batomFormat === "comeia" ? "Colmeia" : batomFormat === "liso" ? "Liso" : "none"}</p></PurchaseSummaryItem>}
+
+          <PurchaseSummaryItem label="PERSONALIZAÇÃO" onEdit={() => onEditStep(6)} contentClassName="last-step summary-customization">
             {renderCustomizationSummary()}
           </PurchaseSummaryItem>
         </ul>

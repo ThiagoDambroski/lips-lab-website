@@ -6,7 +6,6 @@ export type ProductType = null | {
   base: BaseOptions;
   smell: SmelltOptions;
   aditive: AdditivesOptions[];
-  esence: EsenceOptions;
   boxText: string;
   boxFont: string;
   boxImage: string;
@@ -34,72 +33,34 @@ export type PaletteCombo = {
   primary: string;
 };
 
-export type TypesOptions = undefined | "gloss" | "batom" | "oil";
+export type TypesOptions = undefined | "gloss" | "batom";
 
-export type GlittersOptions =
-  | "none"
-  | "rosa"
-  | "bronze"
-  | "dourado"
-  | "preateado"
-  | "vermelho"
-  | "arco-iris"
-  | "brilho-intenso"
-  | "po-dourado"
-  | "po diamante";
-
-export type BaseOptions =
-  | "none"
-  | "cremoso"
-  | "matte"
-  | "amanteigado"
-  | "natural"
-  | "matte liquido"
-  | "liquid-matte"
-  | "classic"
-  | "mirror-shine"
-  | "balm"
-  | "vinyl"
-  | "brilho intenso"
-  | "BÁLSAMO"
-  | "polish"
-  | "NATURAL"
-  | "CLASSICO";
+export type BaseOptions = "none" | "BRILHO INTENSO" | "BASE MÁGICA";
 
 export type SmelltOptions =
   | "none"
-  | "Canela"
-  | "Cereja jubilee"
-  | "Trufa de framboesa"
-  | "Crème brûlée"
-  | "creme"
-  | "Cenoura"
-  | "Menta"
-  | "Lima com Coco"
-  | "avela"
-  | "Pêssego"
-  | "mimosa"
-  | "sambuca"
-  | "Rosa Parisiense"
-  | "Pink Champanhe";
-
-export type AdditivesOptions =
-  | "none"
-  | "HIDRATANTE"
-  | "SUAVIZAÇÃO"
-  | "PROTEÇÃO SOLAR"
-  | "DENSIFICADOR"
-  | "ANTI-IDADE & REGENERADOR"
-  | "VOLUME LABIAL";
-
-export type EsenceOptions =
-  | "none"
-  | "Especiarias Exóticas"
-  | "Baunilha"
-  | "Cappuccino"
-  | "LARANJA E FLOR DE MIMOSA"
   | "Chocolate"
-  | "Rosa Parisiense";
+  | "Maçã Verde"
+  | "Pêssego"
+  | "Rosa"
+  | "Jasmim"
+  | "Morango"
+  | "Baunilha"
+  | "Mirtilo"
+  | "Laranja Doce"
+  | "Limão Branco"
+  | "Cereja"
+  | "Uva"
+  | "Melancia"
+  | "Tutti Frutti"
+  | "Menta"
+  | "Pastilha Elástica"
+  | "Café"
+  | "Flor de Imperador"
+  | "Melão"
+  | "Ananás";
+
+export type AdditivesOptions = "none" | "ÓLEO DE AMÊNDOAS DOCES" | "ÓLEO DE JOJOBA" | "VITAMINA E";
 
 export type EyeColorOptions =
   | undefined

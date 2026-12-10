@@ -3,11 +3,10 @@ import descVer from "../../../assets/display icons exp.svg";
 
 export type ProductPreviewProps = {
   productConfig: ProductConfig;
-  isOil: boolean;
   doItYourSelf: boolean | undefined;
 };
 
-function ProductPreview({ productConfig, isOil, doItYourSelf }: ProductPreviewProps) {
+function ProductPreview({ productConfig, doItYourSelf }: ProductPreviewProps) {
   if (doItYourSelf !== undefined) return null;
 
   return (
@@ -32,7 +31,7 @@ function ProductPreview({ productConfig, isOil, doItYourSelf }: ProductPreviewPr
       <img
         src={productConfig.previewImage}
         alt=""
-        className={["create-batom__product-preview-image", "pink-gloss", isOil ? "pink-gloss-oil" : ""].filter(Boolean).join(" ")}
+        className="create-batom__product-preview-image pink-gloss"
        decoding="async"  loading="lazy" />
     </div>
   );

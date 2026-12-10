@@ -2,6 +2,7 @@ import type { Dispatch, SetStateAction } from "react";
 import { useNavigate } from "react-router-dom";
 import type { TypesOptions } from "./Types";
 import "../../styles/CreateBatom.css";
+import "../../styles/create-batom/supplier-layout.css";
 import { CREATE_BATOM_PRICE, getProductConfig, type ProductKey } from "./constants/productConfig";
 import CreateBatomBackButton from "./components/CreateBatomBackButton";
 import CreationSteps from "./components/CreationSteps";
@@ -13,7 +14,7 @@ import { buildCartDescription } from "../../Cart/utils/cartItems";
 import { ROUTES } from "../../config/routes";
 import { GLITTER_LABELS } from "./constants/glitterLabels";
 import { resolveSelectedSubLabels } from "./utils/colorSelection";
-import { additiveOptions, allColors, allEsence, glitterOptions, smellOptions } from "./data/builderOptions";
+import { additiveOptions, allColors, baseGloss, glitterOptions, smellOptions } from "./data/builderOptions";
 
 type CreateBatomBoxProps = {
   setCreateActive: Dispatch<SetStateAction<boolean>>;
@@ -45,10 +46,9 @@ function CreateBatomBox({ setCreateActive, typeInput }: CreateBatomBoxProps) {
       { label: "Cores selecionadas", value: selectedSubLabelsText },
       { label: "Cor final", value: state.selectedColor ?? "none" },
       { label: "Glitter", value: glitterLabel },
-      { label: "Base", value: state.baseSelected },
+      ...(state.type === "gloss" ? [{ label: "Base", value: baseGloss.find((item) => item.id === state.baseSelected)?.name ?? "none" }] : []),
       { label: "Aroma", value: state.smell },
       { label: "Aditivo", value: state.aditive.length ? state.aditive.join(", ") : "none" },
-      { label: "Essência", value: state.esence },
       { label: "Gravação", value: state.boxText.trim() || "none" },
       { label: "Símbolo", value: state.boxImage },
       { label: "Fonte", value: state.boxFont },
@@ -75,7 +75,7 @@ function CreateBatomBox({ setCreateActive, typeInput }: CreateBatomBoxProps) {
     }
 
     if (state.step === -1) {
-      actions.setType(undefined);
+      actions.resetProductState(undefined);
       return;
     }
 
@@ -85,7 +85,7 @@ function CreateBatomBox({ setCreateActive, typeInput }: CreateBatomBoxProps) {
       return;
     }
 
-    if (state.step === 1 && state.type === "oil") {
+    if (state.step === 1 && state.type === "batom") {
       actions.setStep(-1);
       actions.setDoItYourSelf(undefined);
       return;
@@ -126,13 +126,12 @@ function CreateBatomBox({ setCreateActive, typeInput }: CreateBatomBoxProps) {
             baseSelected={state.baseSelected}
             smell={state.smell}
             aditive={state.aditive}
-            esence={state.esence}
+            batomFormat={state.batomFormat}
             boxText={state.boxText}
             boxImage={state.boxImage}
             glitterOptions={glitterOptions}
             additiveOptions={additiveOptions}
             smellOptions={smellOptions}
-            allEsence={allEsence}
             onEditStep={actions.setStep}
             onEditColor={handleEditColor}
             onFinishPurchase={handleFinishPurchase}

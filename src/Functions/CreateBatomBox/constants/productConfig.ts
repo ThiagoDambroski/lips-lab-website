@@ -10,10 +10,8 @@ export type ProductConfig = {
   displayName: string;
   variantId: number;
   previewImage: string;
-  summaryClassName?: string;
 };
 
-export const SHOPIFY_SHOP_URL = "https://lips-lab.myshopify.com";
 export const CREATE_BATOM_PRICE = 35;
 export const DEFAULT_BOX_FONT = "century-gothic";
 
@@ -31,14 +29,6 @@ export const PRODUCT_CONFIG: Record<ProductKey, ProductConfig> = {
     displayName: "BATOM",
     variantId: 47049932833025,
     previewImage: finalBatom,
-  },
-  oil: {
-    type: "oil",
-    label: "LIP OIL",
-    displayName: "LIP OIL",
-    variantId: 48760459821313,
-    previewImage: pinkGloss,
-    summaryClassName: "purchase-summary-oil",
   },
 };
 

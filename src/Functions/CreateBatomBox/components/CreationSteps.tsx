@@ -18,10 +18,9 @@ export type CreationStepsProps = {
 function CreationSteps({ state, actions, productConfig }: CreationStepsProps) {
   return (
     <main className="create-batom create-batom--steps main-color-selection" style={{ backgroundImage: `url(${libsBackground})` }}>
-      <div className="create-batom__steps-layout main-color-back">
+      <div className={`create-batom__steps-layout main-color-back${[0, 3, 4, 5].includes(state.step) ? ` supplier-step supplier-step-${state.step}` : ""}`}>
         <ProductPreview
           productConfig={productConfig}
-          isOil={state.type === "oil"}
           doItYourSelf={state.doItYourSelf}
         />
 
@@ -59,15 +58,12 @@ function CreationSteps({ state, actions, productConfig }: CreationStepsProps) {
         />
 
         <SmellAndAditive
-          type={state.type}
           step={state.step}
           setStep={actions.setStep}
           smell={state.smell}
           setSmell={actions.setSmell}
           aditive={state.aditive}
           setAditive={actions.setAditive}
-          esence={state.esence}
-          setEsence={actions.setEsence}
         />
 
         <BatomFormat

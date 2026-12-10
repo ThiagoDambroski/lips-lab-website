@@ -10,8 +10,8 @@ import batomTipShading from "../assets/batom_tip_shading2.png";
 import lisaTip from "../assets/lisa tip.png";
 import comeiaTip from "../assets/comeia tip.png";
 import { SYMBOL_OPTIONS, type SymbolOption } from "../Functions/CreateBatomBox/constants/symbolOptions";
-import { allColors, allEsence, additiveOptions, glitterOptions, smellOptions } from "../Functions/CreateBatomBox/data/builderOptions";
-import type { AdditivesOptions, EsenceOptions, SmelltOptions } from "../Functions/CreateBatomBox/Types";
+import { allColors, additiveOptions, glitterOptions, smellOptions } from "../Functions/CreateBatomBox/data/builderOptions";
+import type { AdditivesOptions, SmelltOptions } from "../Functions/CreateBatomBox/Types";
 import { productsPageItems, PRODUCT_EXTRA_PRICE, type ProductsPageProduct, type ProductsPageProductId } from "../data/productsPageItems";
 import { mirandaProducts, type MirandaProduct } from "../data/mirandaProducts";
 import tirondsLogo from "../assets/lipslab-x-tironds-logo.png";
@@ -30,7 +30,6 @@ type ProductBuilderState = {
   glitterIds: number[];
   isGlitterOnly: boolean;
   smell: SmelltOptions;
-  essence: EsenceOptions;
   additive: AdditivesOptions;
   engraving: string;
   engravingSymbol: string;
@@ -44,59 +43,22 @@ type ProductInfoCopy = {
   ingredients: string;
 };
 
-type AromaEssenceOption =
-  | {
-      kind: "smell";
-      id: SmelltOptions;
-      name: string;
-      img: string;
-    }
-  | {
-      kind: "essence";
-      id: EsenceOptions;
-      name: string;
-      img: string;
-    };
-
 const MAX_COLOR_SELECTIONS = 4;
 const MAX_GLITTER_ONLY_SELECTIONS = 3;
 const MAX_ENGRAVING_LENGTH = 7;
 
 const DEFAULT_COLOR_HEX = allColors[0]?.hex ?? "#d13c72";
 
-const FEATURED_GLITTER_IDS = [17, 23, 21, 7, 9];
-const FEATURED_SMELL_IDS: SmelltOptions[] = ["Cereja jubilee", "Pêssego"];
-const FEATURED_ESSENCE_IDS: EsenceOptions[] = ["Baunilha", "Chocolate", "Cappuccino"];
+const FEATURED_GLITTER_IDS = [101, 103, 104, 105, 106];
+const FEATURED_SMELL_IDS: SmelltOptions[] = ["Cereja", "Pêssego", "Baunilha", "Chocolate", "Café"];
 const FEATURED_SYMBOL_IDS = ["heart", "star", "sparks", "flower", "infinity", "lips"];
 
 const GLITTER_CATEGORY_DETAILS: Record<string, { title: string; lines: string[] }> = {
-  Frosts: {
-    title: "Frosts",
-    lines: ["Cria um efeito cintilante", "Altera ligeiramente a cor final"],
-  },
-  "Multidimensional Frosts": {
-    title: "Multidimensional Frosts",
-    lines: ["Cria um efeito holográfico", "Muda conforme a luz"],
-  },
-  Foils: {
-    title: "Foils",
-    lines: ["Apenas brilho"],
-  },
+  Glitter: { title: "Glitter", lines: ["Cria um efeito cintilante"] },
+  "Pérola": { title: "Pérola", lines: ["Cria um efeito perolado"] },
 };
 
-const GLITTER_CATEGORY_ORDER = ["Frosts", "Multidimensional Frosts", "Foils"];
-
-const PRODUCT_GLITTER_LABELS: Record<number, string> = {
-  7: "Diamante Rosa",
-  9: "Prata",
-  17: "Ouro",
-  21: "Champagne",
-  23: "Ouro Rosa",
-};
-
-const PRODUCT_SMELL_LABELS: Partial<Record<SmelltOptions, string>> = {
-  "Cereja jubilee": "Cereja",
-};
+const GLITTER_CATEGORY_ORDER = ["Glitter", "Pérola"];
 
 const SYMBOL_LABELS: Record<string, string> = {
   sparks: "Brilho",
@@ -124,7 +86,6 @@ const getDefaultState = (): ProductBuilderState => ({
   glitterIds: [],
   isGlitterOnly: false,
   smell: "none",
-  essence: "none",
   additive: "none",
   engraving: "",
   engravingSymbol: "none",
@@ -135,19 +96,19 @@ const getDefaultState = (): ProductBuilderState => ({
 const productInfoCopy: Record<ProductsPageProductId, ProductInfoCopy> = {
   gloss: {
     shortDescription:
-      "Bálsamo labial com cor, hidratante e nutritivo, com acabamento brilhante, que hidrata, suaviza e protege os lábios de forma imediata.",
+      "Gloss labial personalizável, com acabamento brilhante e hidratante.",
     moreDescription:
-      "Formulado com ceras vegetais naturais, chá verde e vitamina E, ajuda a nutrir, reparar e cuidar dos lábios, proporcionando conforto imediato e um acabamento luminoso.",
+      "Personaliza a cor, o brilho, o aroma e o aditivo do teu gloss labial.",
     ingredients:
-      "Fórmula com ceras vegetais naturais, chá verde e vitamina E. A composição final pode variar conforme a personalização escolhida. Polibuteno hidrogenado, triglicerídeo caprílico/cáprico, óleo de semente de Vitis vinifera (uva), óleo de semente de Simmondsia chinensis (jojoba), óleo de semente de Macadamia ternifolia (macadâmia), caprilil glicol, extrato de Lonicera caprifolium (madressilva), extrato de Lonicera japonica (madressilva), tocoferol (vitamina E).",
+      "Para conhecer a lista completa de ingredientes (INCI) da nova fórmula, contacta a Lips Lab antes de concluir a compra.",
   },
   batom: {
     shortDescription:
-      "Batom labial com cor, confortável e nutritivo, com acabamento personalizado, que hidrata, suaviza e protege os lábios de forma imediata.",
+      "Batom labial com cor, confortável e com acabamento personalizado.",
     moreDescription:
       "A textura foi pensada para oferecer conforto nos lábios e um acabamento bonito, com a possibilidade de adicionar extras que tornam cada produto único.",
     ingredients:
-      "Fórmula cosmética labial com ingredientes de cuidado e acabamento personalizável. A composição final pode variar conforme a personalização escolhida. Cetyl Acetate, Acetylated Lanolin Alcohol, Lanolin Oil, Euphorbia Cerifera (Candelilla) Wax, Ethylhexyl Palmitate, Ozokerite Wax, Ricinus Communis (Castor) Seed Oil, Stearalkonium Hectorite, Propylene Carbonate, Cetyl Ricinolate, Caprylic/Capric Triglyceride, Silica, Polymethyl Methacrylate, Copernicia Cerifera (Carnauba) Wax, Lanolin, Cera Microcristallina (Microcrystalline) Wax, Propylene Glycol Dicaprylate/Dicaprate, Paraffin Wax, Myristyl Lactate, Polyethylene, Caprylyl Glycol, Lonicera Caprifolium (Honeysuckle) Extract, Lonicera Japonica (Honeysuckle) Extract, Tocopherol (Vitamin E).",
+      "Para conhecer a lista completa de ingredientes (INCI) da nova fórmula, contacta a Lips Lab antes de concluir a compra.",
   },
 };
 
@@ -156,12 +117,9 @@ function formatPrice(value: number) {
 }
 
 function getGlitterDisplayName(glitter: (typeof glitterOptions)[number]) {
-  return PRODUCT_GLITTER_LABELS[glitter.id] ?? glitter.name;
+  return glitter.name;
 }
 
-function getGlitterDisplayNameForMode(glitter: (typeof glitterOptions)[number], isGlitterOnly: boolean) {
-  return isGlitterOnly ? glitter.name : getGlitterDisplayName(glitter);
-}
 
 
 
@@ -170,12 +128,7 @@ function getSmellName(smell: SmelltOptions) {
 
   const smellOption = smellOptions.find((item) => item.id === smell);
 
-  return smellOption ? PRODUCT_SMELL_LABELS[smellOption.id] ?? smellOption.name : String(smell);
-}
-
-function getEssenceName(essence: EsenceOptions) {
-  if (essence === "none") return undefined;
-  return allEsence.find((item) => item.id === essence)?.name ?? String(essence);
+  return smellOption ? smellOption.name : String(smell);
 }
 
 function getAdditiveName(additive: AdditivesOptions) {
@@ -215,7 +168,7 @@ function getSelectedColors(colorHexes: string[]) {
 function getActiveExtrasCount(state: ProductBuilderState) {
   return [
     state.glitterIds.length > 0 && !state.isGlitterOnly,
-    state.smell !== "none" || state.essence !== "none",
+    state.smell !== "none",
     state.additive !== "none",
     state.engraving.trim().length > 0 || state.engravingSymbol !== "none",
     state.hasCharms,
@@ -273,17 +226,6 @@ function mixHexColors(colors: string[]) {
     mixedColor.g / colors.length,
     mixedColor.b / colors.length
   );
-}
-
-function getAromaEssenceDisplayName(smell: SmelltOptions, essence: EsenceOptions) {
-  const smellName = getSmellName(smell);
-  const essenceName = getEssenceName(essence);
-
-  if (smellName && essenceName) return `Aroma: ${smellName} / Essência: ${essenceName}`;
-  if (smellName) return `Aroma: ${smellName}`;
-  if (essenceName) return `Essência: ${essenceName}`;
-
-  return "none";
 }
 
 function ProductsPage() {
@@ -436,11 +378,10 @@ function ProductsPage() {
     const selectedColorNamesArray = isGlitterOnly ? ["Transparente"] : selectedColors.map((color) => color.sub);
     const selectedColorHexesArray = isGlitterOnly ? ["Transparente"] : selectedColors.map((color) => color.hex);
     const selectedGlitterNames = selectedGlitters.map((glitter) =>
-      getGlitterDisplayNameForMode(glitter, isGlitterOnly)
+      getGlitterDisplayName(glitter)
     );
     const selectedGlitterName = selectedGlitterNames[0] ?? "Sem glitter";
     const selectedSmellName = getSmellName(state.smell) ?? "Sem aroma";
-    const selectedEssenceName = getEssenceName(state.essence) ?? "Sem essência";
     const selectedAdditiveName = getAdditiveName(state.additive) ?? "Sem aditivo";
     const engravingText = state.engraving.trim() || "Sem gravação";
     const engravingSymbol = getSymbolName(state.engravingSymbol) ?? "Sem símbolo";
@@ -458,7 +399,6 @@ function ProductsPage() {
           }))
         : [{ label: "Glitter", value: selectedGlitterName }]),
       { label: "Aroma", value: selectedSmellName },
-      { label: "Essência", value: selectedEssenceName },
       { label: "Aditivo", value: selectedAdditiveName },
       { label: "Gravação", value: engravingText },
       { label: "Símbolo", value: engravingSymbol },
@@ -643,7 +583,7 @@ function ProductCustomizer({
   onAddToCart,
 }: ProductCustomizerProps) {
   const selectedColorNames = selectedColors.map((color) => color.sub).join(", ");
-  const selectedAromaEssenceName = getAromaEssenceDisplayName(state.smell, state.essence);
+  const selectedAromaName = getSmellName(state.smell) ?? "Sem aroma";
   const isGlitterOnly = product.id === "gloss" && state.isGlitterOnly;
   const requiresGlitterSelection = isGlitterOnly && state.glitterIds.length === 0;
 
@@ -760,7 +700,7 @@ function ProductCustomizer({
               label={`${isGlitterOnly ? "Glitters" : "Glitter"}: ${
                 selectedGlitters.length > 0
                   ? selectedGlitters
-                      .map((glitter) => getGlitterDisplayNameForMode(glitter, isGlitterOnly))
+                      .map((glitter) => getGlitterDisplayName(glitter))
                       .join(", ")
                   : isGlitterOnly
                     ? "Seleciona pelo menos um glitter"
@@ -768,7 +708,7 @@ function ProductCustomizer({
               }`}
               value={state.glitterIds.length > 0 && !isGlitterOnly ? `+${formatPrice(PRODUCT_EXTRA_PRICE)}` : "+0,00€"}
             />
-            <SummaryRow label={`Aroma/Essência: ${selectedAromaEssenceName}`} value={state.smell !== "none" || state.essence !== "none" ? `+${formatPrice(PRODUCT_EXTRA_PRICE)}` : "+0,00€"} />
+            <SummaryRow label={`Aroma: ${selectedAromaName}`} value={state.smell !== "none" ? `+${formatPrice(PRODUCT_EXTRA_PRICE)}` : "+0,00€"} />
             <SummaryRow label={`Aditivo: ${selectedAdditive?.name ?? "none"}`} value={state.additive !== "none" ? `+${formatPrice(PRODUCT_EXTRA_PRICE)}` : "+0,00€"} />
             <SummaryRow label={`Gravação: ${getEngravingSummary(state.engraving, state.engravingSymbol)}`} value={state.engraving.trim() || state.engravingSymbol !== "none" ? `+${formatPrice(PRODUCT_EXTRA_PRICE)}` : "+0,00€"} />
             <SummaryRow label="Charms" value={state.hasCharms ? `+${formatPrice(PRODUCT_EXTRA_PRICE)}` : "+0,00€"} />
@@ -1012,16 +952,14 @@ function ExtrasBox({
       )}
 
       <ExtraRow
-        title="Aroma e essência"
+        title="Aroma"
         priceLabel={`+${formatPrice(PRODUCT_EXTRA_PRICE)}`}
-        subtitle="Escolhe até um aroma e uma essência."
+        subtitle="Escolhe um aroma."
       >
-        <AromaEssencePicker
+        <AromaPicker
           selectedSmell={state.smell}
-          selectedEssence={state.essence}
-          onSelectNone={() => onUpdateState({ smell: "none", essence: "none" })}
+          onSelectNone={() => onUpdateState({ smell: "none" })}
           onSelectSmell={(smell) => onUpdateState({ smell })}
-          onSelectEssence={(essence) => onUpdateState({ essence })}
         />
       </ExtraRow>
 
@@ -1222,156 +1160,46 @@ function GlitterPicker({
   );
 }
 
-function AromaEssencePicker({
-  selectedSmell,
-  selectedEssence,
-  onSelectNone,
-  onSelectSmell,
-  onSelectEssence,
-}: {
+function AromaPicker({ selectedSmell, onSelectNone, onSelectSmell }: {
   selectedSmell: SmelltOptions;
-  selectedEssence: EsenceOptions;
   onSelectNone: () => void;
   onSelectSmell: (smell: SmelltOptions) => void;
-  onSelectEssence: (essence: EsenceOptions) => void;
 }) {
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
-  const hasNoAromaEssence = selectedSmell === "none" && selectedEssence === "none";
-
-  const closeLightbox = useCallback(() => {
-    setIsLightboxOpen(false);
-  }, []);
-
+  const closeLightbox = useCallback(() => setIsLightboxOpen(false), []);
   useBodyScrollLock(isLightboxOpen, closeLightbox);
   useFocusTrap(dialogRef, isLightboxOpen, closeLightbox, closeButtonRef);
 
-  const featuredOptions = useMemo<AromaEssenceOption[]>(() => {
-    const smellItems = FEATURED_SMELL_IDS
-      .map((id) => smellOptions.find((smell) => smell.id === id))
-      .filter((smell): smell is (typeof smellOptions)[number] => Boolean(smell))
-      .map((smell) => ({ kind: "smell" as const, id: smell.id, name: getSmellName(smell.id) ?? smell.name, img: smell.img }));
-
-    const essenceItems = FEATURED_ESSENCE_IDS
-      .map((id) => allEsence.find((essence) => essence.id === id))
-      .filter((essence): essence is (typeof allEsence)[number] => Boolean(essence))
-      .map((essence) => ({ kind: "essence" as const, id: essence.id, name: essence.name, img: essence.img }));
-
-    const featured = [...smellItems, ...essenceItems];
-    const selectedOptions = getSelectedAromaEssenceOptions(selectedSmell, selectedEssence);
-    const optionsByKey = new Map<string, AromaEssenceOption>();
-
-    [...featured, ...selectedOptions].forEach((option) => {
-      optionsByKey.set(getAromaEssenceOptionKey(option), option);
-    });
-
-    return Array.from(optionsByKey.values());
-  }, [selectedEssence, selectedSmell]);
-
-  const selectOption = (option: AromaEssenceOption) => {
-    if (option.kind === "smell") {
-      onSelectSmell(option.id);
-      return;
-    }
-
-    onSelectEssence(option.id);
-  };
-
-  const selectNone = () => {
-    onSelectNone();
-  };
+  const featuredOptions = useMemo(() => {
+    const featured = FEATURED_SMELL_IDS.map((id) => smellOptions.find((item) => item.id === id)).filter((item): item is (typeof smellOptions)[number] => Boolean(item));
+    const selected = smellOptions.find((item) => item.id === selectedSmell);
+    return selected && !featured.some((item) => item.id === selected.id) ? [...featured.slice(0, 4), selected] : featured;
+  }, [selectedSmell]);
 
   return (
     <>
-      <div className="products-builder__extra-options" aria-label="Opções rápidas de aroma e essência">
-        <ExtraOptionButton label="Nenhum" isSelected={hasNoAromaEssence} onClick={onSelectNone} variant="none" />
-
-        {featuredOptions.map((option) => {
-          const optionKey = getAromaEssenceOptionKey(option);
-          const isSelected = isAromaEssenceOptionSelected(option, selectedSmell, selectedEssence);
-
-          return (
-            <ExtraOptionButton
-              key={optionKey}
-              label={option.name}
-              image={option.img}
-              isSelected={isSelected}
-              onClick={() => option.kind === "smell" ? onSelectSmell(option.id) : onSelectEssence(option.id)}
-            />
-          );
-        })}
-
+      <div className="products-builder__extra-options" aria-label="Opções rápidas de aroma">
+        <ExtraOptionButton label="Nenhum" isSelected={selectedSmell === "none"} onClick={onSelectNone} variant="none" />
+        {featuredOptions.map((option) => (
+          <ExtraOptionButton key={option.id} label={option.name} image={option.img} isSelected={selectedSmell === option.id} onClick={() => onSelectSmell(option.id)} />
+        ))}
         <MoreOptionsButton onClick={() => setIsLightboxOpen(true)} />
       </div>
-
       {isLightboxOpen && (
-        <LightboxShell
-          title="Escolhe o aroma e a essência"
-          labelId="products-aroma-lightbox-title"
-          dialogRef={dialogRef}
-          closeButtonRef={closeButtonRef}
-          onClose={closeLightbox}
-        >
-          <button
-            type="button"
-            className={`products-builder__lightbox-none ${hasNoAromaEssence ? "products-builder__lightbox-none--active" : ""}`}
-            onClick={selectNone}
-            aria-pressed={hasNoAromaEssence}
-          >
-            Sem aroma ou essência
-          </button>
-
+        <LightboxShell title="Escolhe o aroma" labelId="products-aroma-lightbox-title" dialogRef={dialogRef} closeButtonRef={closeButtonRef} onClose={closeLightbox}>
+          <button type="button" className={`products-builder__lightbox-none ${selectedSmell === "none" ? "products-builder__lightbox-none--active" : ""}`} onClick={onSelectNone} aria-pressed={selectedSmell === "none"}>Sem aroma</button>
           <div className="products-builder__lightbox-content">
             <section className="products-builder__lightbox-category">
               <h4>Aromas</h4>
               <div className="products-builder__lightbox-grid">
-                {smellOptions.map((smell) => {
-                  const option: AromaEssenceOption = { kind: "smell", id: smell.id, name: getSmellName(smell.id) ?? smell.name, img: smell.img };
-                  const optionKey = getAromaEssenceOptionKey(option);
-                  const isSelected = selectedSmell === smell.id;
-
-                  return (
-                    <button
-                      key={optionKey}
-                      type="button"
-                      className={`products-builder__lightbox-option products-builder__lightbox-option--cosmetic ${isSelected ? "products-builder__lightbox-option--active" : ""}`}
-                      onClick={() => selectOption(option)}
-                      aria-pressed={isSelected}
-                    >
-                      <span className="products-builder__lightbox-image products-builder__lightbox-image--cosmetic" aria-hidden="true">
-                        <img src={smell.img} alt="" loading="lazy" decoding="async" />
-                      </span>
-                      <span>{option.name}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
-
-            <section className="products-builder__lightbox-category">
-              <h4>Essências</h4>
-              <div className="products-builder__lightbox-grid">
-                {allEsence.map((essence) => {
-                  const option: AromaEssenceOption = { kind: "essence", id: essence.id, name: essence.name, img: essence.img };
-                  const optionKey = getAromaEssenceOptionKey(option);
-                  const isSelected = selectedEssence === essence.id;
-
-                  return (
-                    <button
-                      key={optionKey}
-                      type="button"
-                      className={`products-builder__lightbox-option products-builder__lightbox-option--cosmetic ${isSelected ? "products-builder__lightbox-option--active" : ""}`}
-                      onClick={() => selectOption(option)}
-                      aria-pressed={isSelected}
-                    >
-                      <span className="products-builder__lightbox-image products-builder__lightbox-image--cosmetic" aria-hidden="true">
-                        <img src={essence.img} alt="" loading="lazy" decoding="async" />
-                      </span>
-                      <span>{option.name}</span>
-                    </button>
-                  );
-                })}
+                {smellOptions.map((option) => (
+                  <button key={option.id} type="button" className={`products-builder__lightbox-option products-builder__lightbox-option--cosmetic ${selectedSmell === option.id ? "products-builder__lightbox-option--active" : ""}`} onClick={() => onSelectSmell(option.id)} aria-pressed={selectedSmell === option.id}>
+                    <span className="products-builder__lightbox-image products-builder__lightbox-image--cosmetic" aria-hidden="true"><img src={option.img} alt="" loading="lazy" decoding="async" /></span>
+                    <span>{option.name}</span>
+                  </button>
+                ))}
               </div>
             </section>
           </div>
@@ -1379,46 +1207,6 @@ function AromaEssencePicker({
       )}
     </>
   );
-}
-
-function getSelectedAromaEssenceOptions(smell: SmelltOptions, essence: EsenceOptions): AromaEssenceOption[] {
-  const selectedOptions: AromaEssenceOption[] = [];
-
-  if (smell !== "none") {
-    const selectedSmell = smellOptions.find((item) => item.id === smell);
-
-    if (selectedSmell) {
-      selectedOptions.push({
-        kind: "smell",
-        id: selectedSmell.id,
-        name: getSmellName(selectedSmell.id) ?? selectedSmell.name,
-        img: selectedSmell.img,
-      });
-    }
-  }
-
-  if (essence !== "none") {
-    const selectedEssence = allEsence.find((item) => item.id === essence);
-
-    if (selectedEssence) {
-      selectedOptions.push({
-        kind: "essence",
-        id: selectedEssence.id,
-        name: selectedEssence.name,
-        img: selectedEssence.img,
-      });
-    }
-  }
-
-  return selectedOptions;
-}
-
-function getAromaEssenceOptionKey(option: AromaEssenceOption) {
-  return `${option.kind}:${option.id}`;
-}
-
-function isAromaEssenceOptionSelected(option: AromaEssenceOption, smell: SmelltOptions, essence: EsenceOptions) {
-  return option.kind === "smell" ? smell === option.id : essence === option.id;
 }
 
 function SymbolPicker({

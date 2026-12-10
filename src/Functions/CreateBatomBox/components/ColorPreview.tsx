@@ -18,7 +18,7 @@ function ColorPreview({ type, step, doItYourSelf, selectedColor }: ColorPreviewP
 
   if (!shouldShowPreview) return null;
 
-  if (type === "gloss" || type === "oil") {
+  if (type === "gloss") {
     return (
       <div className="create-batom__color-preview item-display-2">
         <div className="create-batom__gloss-preview item-img-2-color-wrapper">

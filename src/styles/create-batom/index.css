@@ -43,8 +43,9 @@
 .gloss-or-batom-container {
   display: -ms-grid;
   display: grid;
-  -ms-grid-columns: (minmax(220px, 1fr))[3];
-      grid-template-columns: repeat(3, minmax(220px, 1fr));
+  -ms-grid-columns: minmax(0, 320px) minmax(0, 320px);
+      grid-template-columns: repeat(2, minmax(0, 320px));
+  justify-content: center;
   -webkit-box-align: end;
       -ms-flex-align: end;
           align-items: end;
@@ -119,15 +120,6 @@
   -webkit-box-shadow: none;
           box-shadow: none;
   pointer-events: none;
-}
-
-.gloss-or-batom-container .gloss-or-batom-container-image-oil img {
-  height: 480px;
-  width: 100%;
-  -o-object-fit: contain;
-     object-fit: contain;
-  -o-object-position: bottom center;
-     object-position: bottom center;
 }
 
 .main-color-selection .main-color-back {
@@ -207,12 +199,6 @@
   width: 40%;
   top: -2rem;
   right: -3rem;
-}
-
-.item-display .pink-gloss-oil {
-  width: 32%;
-  -o-object-fit: contain;
-     object-fit: contain;
 }
 
 .item-display .item-img {
@@ -1333,60 +1319,6 @@
   color: #c41123;
 }
 
-.esence-container {
-  width: 85%;
-  display: -ms-grid;
-  display: grid;
-  -ms-grid-columns: (1fr)[3];
-      grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-}
-
-.esence-container button {
-  background-color: #ec84a1;
-  color: white;
-  border: none;
-  border-radius: 50px;
-  padding: 1rem 1.6rem;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  gap: 0.8rem;
-  cursor: pointer;
-  position: relative;
-}
-
-.esence-container button .abs-img {
-  position: absolute;
-  width: 15px;
-  top: -15px;
-  right: 15px;
-}
-
-.esence-container button img {
-  width: 35px;
-  height: 35px;
-}
-
-.esence-container button p {
-  width: 100%;
-  font-family: "ApercuPro", serif;
-  font-size: 0.8rem;
-  font-weight: bold;
-  font-style: italic;
-  margin: 0;
-  text-transform: uppercase;
-  text-align: center;
-  -ms-flex-item-align: center;
-      -ms-grid-row-align: center;
-      align-self: center;
-  -ms-grid-column-align: center;
-      justify-self: center;
-}
-
 .aditive-button-container {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -1417,19 +1349,6 @@
       -ms-flex-align: center;
           align-items: center;
   gap: 15px;
-}
-
-.aditive-button-container div .creative {
-  padding: 1.2rem;
-  background-color: #e55499;
-  color: white;
-  font-family: "ApercuPro";
-  text-transform: uppercase;
-  font-style: italic;
-  border: 2px solid white;
-  border-radius: 50px;
-  font-size: 1.5rem;
-  font-weight: bold;
 }
 
 .aditive-button-container div p {
@@ -1954,28 +1873,6 @@
           flex-direction: column;
 }
 
-.glliter-selection-div .glitter-subtitle {
-  margin: 14px 0 12px;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
-  font-style: italic;
-  border-radius: 999px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-family: "ApercuPro";
-  background: rgba(233, 81, 156, 0.14);
-  border: 1px solid rgba(233, 81, 156, 0.32);
-  color: rgba(233, 81, 156, 0.95);
-}
-
 .glliter-selection-div h2 {
   position: relative;
   color: #c41123;
@@ -2433,8 +2330,8 @@
   list-style: none;
   display: -ms-grid;
   display: grid;
-  -ms-grid-columns: (1fr)[7];
-      grid-template-columns: repeat(7, 1fr);
+  -ms-grid-columns: (1fr)[6];
+      grid-template-columns: repeat(6, 1fr);
   gap: 34px;
   padding: 0;
   margin: 0;
@@ -2444,11 +2341,6 @@
 .purchse-screen-logo .purchase-summary .edit-icon {
   position: absolute;
   bottom: -25px;
-}
-
-.purchse-screen-logo .purchase-summary-oil {
-  -ms-grid-columns: (1fr)[6];
-      grid-template-columns: repeat(6, 1fr);
 }
 
 .purchse-screen-logo .purchase-summary > li {
@@ -2543,7 +2435,7 @@
   -webkit-box-orient: vertical;
 }
 
-.purchse-screen-logo .purchase-summary > li:nth-child(2) > div::after {
+.purchse-screen-logo .purchase-summary > li > div.summary-color::after {
   content: "";
   width: 66px;
   height: 66px;
@@ -2575,8 +2467,8 @@
   pointer-events: none;
 }
 
-.purchse-screen-logo .purchase-summary > li:nth-child(1) > div > p,
-.purchse-screen-logo .purchase-summary > li:nth-child(7) > div > p {
+.purchse-screen-logo .purchase-summary > li > div.summary-base > p,
+.purchse-screen-logo .purchase-summary > li > div.summary-customization > p {
   position: absolute;
   top: 22px;
   left: 50%;
@@ -2603,7 +2495,7 @@
   overflow: hidden;
 }
 
-.purchse-screen-logo .purchase-summary > li:nth-child(6) > div img {
+.purchse-screen-logo .purchase-summary > li > div.summary-additive img {
   width: 44px;
   height: 44px;
   border-radius: 0;
@@ -2612,7 +2504,7 @@
   top: 33px;
 }
 
-.purchse-screen-logo .purchase-summary > li:nth-child(3) > div img {
+.purchse-screen-logo .purchase-summary > li > div.summary-glitter img {
   width: 66px;
   height: 66px;
   border-radius: 999px;
@@ -2621,8 +2513,7 @@
   top: 22px;
 }
 
-.purchse-screen-logo .purchase-summary > li:nth-child(4) > div .smell-esence,
-.purchse-screen-logo .purchase-summary > li:nth-child(5) > div .smell-esence {
+.purchse-screen-logo .purchase-summary > li > div.summary-aroma .smell-esence {
   position: absolute;
   top: 22px;
   left: 50%;
@@ -2640,8 +2531,7 @@
   margin: 0;
 }
 
-.purchse-screen-logo .purchase-summary > li:nth-child(4) > div .smell-esence img,
-.purchse-screen-logo .purchase-summary > li:nth-child(5) > div .smell-esence img {
+.purchse-screen-logo .purchase-summary > li > div.summary-aroma .smell-esence img {
   position: static;
   -webkit-transform: none;
           transform: none;
@@ -2661,104 +2551,8 @@
   z-index: 4;
 }
 
-.purchse-screen-logo .purchase-summary-oil > li:nth-child(1) > div::after {
-  content: "";
-  width: 66px;
-  height: 66px;
-  border-radius: 999px;
-  position: absolute;
-  top: 22px;
-  left: 50%;
-  -webkit-transform: translateX(-50%);
-          transform: translateX(-50%);
-  background: var(--swatch, transparent);
-  z-index: 2;
-}
-
-.purchse-screen-logo .purchase-summary-oil > li:nth-child(2) > div::after {
-  content: none;
-}
-
-.purchse-screen-logo .purchase-summary-oil > li:nth-child(2) > div img {
-  width: 66px;
-  height: 66px;
-  border-radius: 999px;
-  -o-object-fit: cover;
-     object-fit: cover;
-  top: 22px;
-}
-
-.purchse-screen-logo .purchase-summary-oil > li:nth-child(3) > div .smell-esence,
-.purchse-screen-logo .purchase-summary-oil > li:nth-child(4) > div .smell-esence {
-  position: absolute;
-  top: 22px;
-  left: 50%;
-  -webkit-transform: translateX(-50%);
-          transform: translateX(-50%);
-  width: 66px;
-  height: 66px;
-  border-radius: 999px;
-  display: -ms-grid;
-  display: grid;
-  place-items: center;
-  z-index: 4;
-  overflow: hidden;
-  padding: 0;
-  margin: 0;
-}
-
-.purchse-screen-logo .purchase-summary-oil > li:nth-child(3) > div .smell-esence img,
-.purchse-screen-logo .purchase-summary-oil > li:nth-child(4) > div .smell-esence img {
-  position: static;
-  -webkit-transform: none;
-          transform: none;
-  width: 28px;
-  height: 28px;
-  -o-object-fit: contain;
-     object-fit: contain;
-  display: block;
-  border-radius: 0;
-}
-
-.purchse-screen-logo .purchase-summary-oil > li:nth-child(5) > div img {
-  width: 44px;
-  height: 44px;
-  border-radius: 0;
-  -o-object-fit: contain;
-     object-fit: contain;
-  top: 33px;
-}
-
-.purchse-screen-logo .purchase-summary-oil > li:nth-child(6) > div > p {
-  position: absolute;
-  top: 22px;
-  left: 50%;
-  -webkit-transform: translateX(-50%);
-          transform: translateX(-50%);
-  width: -webkit-fit-content;
-  width: -moz-fit-content;
-  width: fit-content;
-  height: 66px;
-  margin: 0;
-  padding: 6px;
-  display: -ms-grid;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  text-transform: uppercase;
-  font-weight: 900;
-  font-size: 0.5rem;
-  line-height: 1.05;
-  letter-spacing: 0.08em;
-  color: rgba(0, 0, 0, 0.6);
-  z-index: 4;
-  border-radius: 999px;
-  overflow: hidden;
-}
-
 @media (max-width: 1200px) {
-  .purchse-screen-logo .purchase-summary,
-  .purchse-screen-logo .purchase-summary-oil {
+  .purchse-screen-logo .purchase-summary {
     -ms-grid-columns: (1fr)[4];
         grid-template-columns: repeat(4, 1fr);
     gap: 22px;
@@ -2766,8 +2560,7 @@
 }
 
 @media (max-width: 700px) {
-  .purchse-screen-logo .purchase-summary,
-  .purchse-screen-logo .purchase-summary-oil {
+  .purchse-screen-logo .purchase-summary {
     -ms-grid-columns: (1fr)[2];
         grid-template-columns: repeat(2, 1fr);
     gap: 16px;
@@ -3204,16 +2997,9 @@
   .taste-section .taste-container {
     width: 100%;
   }
-  .esence-container {
-    -ms-grid-columns: 1fr 1fr;
-        grid-template-columns: 1fr 1fr;
-  }
   .taste-section .taste-container li div .abs-img {
     width: 2vw;
     top: -15px;
-  }
-  .aditive-button-container div .creative {
-    font-size: 2vw;
   }
   .aditive-button-container div {
     position: initial;
@@ -3286,20 +3072,6 @@
     padding: 2vw;
     font-size: 4vw;
   }
-  .gloss-or-batom-container .gloss-or-batom-container-image-oil {
-    grid-column: 1 / -1;
-    -ms-grid-column-align: center;
-        justify-self: center;
-    width: 45%;
-  }
-  .gloss-or-batom-container .gloss-or-batom-container-image-oil img {
-    height: 34vh;
-    width: 100%;
-    -o-object-fit: contain;
-       object-fit: contain;
-    -o-object-position: bottom center;
-       object-position: bottom center;
-  }
   .main-color-selection .main-color-back {
     -webkit-box-orient: vertical;
     -webkit-box-direction: normal;
@@ -3338,11 +3110,6 @@
   }
   .item-display .pink-gloss {
     top: -1rem;
-  }
-  .item-display .pink-gloss-oil {
-    width: 35%;
-    top: -1rem;
-    right: -2rem;
   }
   .main-color-selection-options div button {
     height: 40vw;
@@ -3617,9 +3384,6 @@
     width: 80%;
     font-size: 5vw;
   }
-  .esence-container button p {
-    font-size: 3.5vw;
-  }
   .taste-section .taste-container ul {
     -ms-grid-row-align: center;
         align-self: center;
@@ -3649,19 +3413,10 @@
   .taste-section .taste-container {
     width: 100%;
   }
-  .esence-container {
-    -ms-grid-column-align: center;
-        justify-self: center;
-    -ms-grid-columns: 1fr;
-        grid-template-columns: 1fr;
-  }
   .taste-section .taste-container li div .abs-img {
     width: 5vw;
     top: -20px;
     right: 10px;
-  }
-  .aditive-button-container div .creative {
-    font-size: 3vw;
   }
   .aditive-button-container div {
     position: initial;
@@ -3816,26 +3571,9 @@
 }
 
 .taste-card:focus-visible,
-.essence-option-button:focus-visible,
 .taste-info-button:focus-visible {
   outline: 2px solid #c41123;
   outline-offset: 4px;
-}
-
-.esence-container button .taste-essence-icon {
-  width: 35px !important;
-  height: 35px !important;
-  -o-object-fit: contain;
-     object-fit: contain;
-  display: block;
-}
-
-.esence-container button .taste-info-button {
-  position: absolute;
-  width: 15px;
-  height: 15px;
-  top: -15px;
-  right: 15px;
 }
 
 .adtive-section .adtive-container ul li .taste-info-button {
@@ -4027,8 +3765,7 @@
           transform: translateY(-1px);
 }
 
-.taste-section .taste-container li div .taste-info-button,
-.esence-container button .taste-info-button {
+.taste-section .taste-container li div .taste-info-button {
   position: absolute !important;
   width: 15px !important;
   height: 15px !important;
@@ -4041,8 +3778,7 @@
       align-self: auto !important;
 }
 
-.taste-section .taste-container li div .taste-info-button .taste-info-symbol,
-.esence-container button .taste-info-button .taste-info-symbol {
+.taste-section .taste-container li div .taste-info-button .taste-info-symbol {
   font-size: 12px;
 }
 
@@ -4076,3 +3812,18 @@
 .adtive-section .adtive-container ul li button.taste-info-button .taste-info-symbol {
   font-size: 22px;
 }
+
+.adtive-section .adtive-container ul li > img { filter: brightness(0) invert(1); }
+.texture-selection-section .base-option-text p { white-space: normal; overflow-wrap: break-word; }
+
+.taste-section .taste-container .taste-options-smell {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 10px;
+  justify-items: center;
+  width: 100%;
+}
+.taste-section .taste-options-smell .taste-card { max-width: 100%; }
+.taste-section .taste-options-smell .taste-card p { overflow-wrap: normal; }
+.adtive-section .adtive-container ul li > img { max-height: 76px; object-fit: contain; }
+.adtive-section .adtive-container ul li p { font-size: clamp(11px, 1.2vw, 13px); text-align: center; overflow-wrap: break-word; }

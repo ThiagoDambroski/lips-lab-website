@@ -9,7 +9,7 @@ export type SeoConfig = {
 };
 
 export const defaultSeo: SeoConfig = {
-  title: `${SITE_NAME} | Laboratório de batons, gloss e lip oil em Lisboa`,
+  title: `${SITE_NAME} | Laboratório de batons e gloss em Lisboa`,
   description: "Cria o teu batom ou gloss labial personalizado online ou vive a experiência no laboratório Lips Lab em Lisboa.",
   path: ROUTES.home,
 };
@@ -18,7 +18,7 @@ export const seoByPath: Record<string, SeoConfig> = {
   [ROUTES.home]: defaultSeo,
   [ROUTES.reserve]: {
     title: `Reserva a tua experiência | ${SITE_NAME}`,
-    description: "Agenda a experiência Lips Lab em Lisboa e cria um batom, gloss labial ou lip oil personalizado com apoio da nossa equipa.",
+    description: "Agenda a experiência Lips Lab em Lisboa e cria um batom ou gloss labial personalizado com apoio da nossa equipa.",
     path: ROUTES.reserve,
   },
   [ROUTES.experience]: {
@@ -33,7 +33,7 @@ export const seoByPath: Record<string, SeoConfig> = {
   },
   [ROUTES.onlineExperience]: {
     title: `Experiência online | ${SITE_NAME}`,
-    description: "Cria o teu batom ou gloss labial personalizado online, escolhendo cor, base, aroma, essência e aditivos.",
+    description: "Cria o teu batom ou gloss labial personalizado online, escolhendo cor, base, aroma e aditivos.",
     path: ROUTES.onlineExperience,
   },
   [ROUTES.giftCard]: {
