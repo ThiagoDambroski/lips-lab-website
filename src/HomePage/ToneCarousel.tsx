@@ -17,23 +17,12 @@ type Props = {
   autoplayMs?: number;
 };
 
-function preloadImage(src: string): Promise<void> {
-  return new Promise<void>((resolve) => {
-    const img: HTMLImageElement = document.createElement("img");
-    img.src = src;
-
-    if (typeof img.decode === "function") {
-      img
-        .decode()
-        .then(() => resolve())
-        .catch(() => resolve());
-    } else {
-      img.onload = () => resolve();
-      img.onerror = () => resolve();
-    }
-  });
+function preloadSlide(slide: Slide) {
+  for (const src of [slide.circlesImageSrc, slide.collageImageSrc]) {
+    const image = new Image();
+    image.src = src;
+  }
 }
-
 
 export default function ToneCarousel({ slides, autoplayMs }: Props) {
   const [index, setIndex] = useState(0);
@@ -51,33 +40,6 @@ export default function ToneCarousel({ slides, autoplayMs }: Props) {
     slides.forEach((s, i) => map.set(s.activePill, i));
     return map;
   }, [slides]);
-  useEffect(() => {
-    if (!slides.length) return;
-
-    const all = slides.flatMap((s) => [s.circlesImageSrc, s.collageImageSrc]);
-    const run = () => {
-      const unique = Array.from(new Set(all));
-      unique.forEach((src) => preloadImage(src));
-    };
-
-    if ("requestIdleCallback" in window) {
-      (window as any).requestIdleCallback(run);
-    } else {
-      setTimeout(run, 0);
-    }
-  }, [slides]);
-  useEffect(() => {
-    if (slides.length <= 1) return;
-
-    const prev = slides[(index - 1 + slides.length) % slides.length];
-    const next = slides[(index + 1) % slides.length];
-
-    [prev, next].forEach((s) => {
-      preloadImage(s.circlesImageSrc);
-      preloadImage(s.collageImageSrc);
-    });
-  }, [index, slides]);
-
   const lockAnimation = () => {
     animatingRef.current = true;
     setAnimating(true);
@@ -132,10 +94,12 @@ export default function ToneCarousel({ slides, autoplayMs }: Props) {
 
           <img
             className="tone-carousel__circles"
+            width={359}
+            height={241}
             src={current.circlesImageSrc}
             alt={`Paleta de tons ${current.activePill.toLowerCase()} Lips Lab`}
             decoding="async"
-            loading="eager"
+            loading="lazy"
           />
 
           <p className="tone-carousel__subtitle">
@@ -154,6 +118,8 @@ export default function ToneCarousel({ slides, autoplayMs }: Props) {
                   key={pill}
                   type="button"
                   className={`tone-carousel__pill ${isActive ? "is-active" : ""}`}
+                  onPointerEnter={() => pillIndex !== undefined && !isActive && preloadSlide(slides[pillIndex])}
+                  onFocus={() => pillIndex !== undefined && !isActive && preloadSlide(slides[pillIndex])}
                   onClick={() => pillIndex !== undefined && goTo(pillIndex)}
                   disabled={animating}
                 >
@@ -168,10 +134,12 @@ export default function ToneCarousel({ slides, autoplayMs }: Props) {
         <div className="tone-carousel__right">
           <div className={`tone-carousel__collage ${animating ? "is-animating" : ""}`}>
             <img
+              width={813}
+              height={768}
               src={current.collageImageSrc}
               alt={`Inspiração visual para tons ${current.activePill.toLowerCase()}`}
               decoding="async"
-              loading="eager"
+              loading="lazy"
               draggable={false}
             />
           </div>

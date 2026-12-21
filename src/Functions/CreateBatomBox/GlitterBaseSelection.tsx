@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import type { BaseOptions } from "./Types";
 import { baseGloss, glitterOptions, type GlitterColor } from "./data/builderOptions";
-import monthBase from "../../assets/mouthBase.png";
+import monthBase from "../../assets/mouthBase.webp";
 import infoCircle from "../../assets/info circle.svg";
 import "../../styles/CreateBatom.css";
 import { useFocusTrap } from "../../hooks/useFocusTrap";

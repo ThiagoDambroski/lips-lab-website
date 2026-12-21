@@ -65,6 +65,7 @@ function HowItWorksSection() {
           <video
             ref={videoRef}
             src={video}
+            style={{ aspectRatio: "792 / 1160" }}
             autoPlay
             loop
             muted

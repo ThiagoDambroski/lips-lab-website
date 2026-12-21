@@ -3,7 +3,7 @@ import type {
   AdditivesOptions,
   SmelltOptions,
 } from "./Types";
-import monthAditive from "../../assets/monthAditive.png";
+import monthAditive from "../../assets/monthAditive.webp";
 import InfoPanel from "./components/InfoPanel";
 import { createInfoKey, TASTE_INFO, type InfoContent } from "./constants/tasteInfo";
 import { useBodyScrollLock } from "./hooks/useBodyScrollLock";

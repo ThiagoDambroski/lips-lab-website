@@ -1,7 +1,7 @@
 import Navbar from "../Navbar/Navbar";
 import ReserveImportantSection from "./components/ReserveImportantSection";
 import ReserveIntroSection from "./components/ReserveIntroSection";
-import back from "../assets/libs back.png";
+import back from "../assets/libs back.webp";
 import "../styles/reserverNow.css";
 
 function ReserveNow() {

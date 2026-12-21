@@ -1,6 +1,7 @@
 import type { BaseOptions, EsenceOptions, SmelltOptions, TypesOptions } from "../Types";
 import { GLITTER_LABELS } from "../constants/glitterLabels";
-import { getProductConfig, SHOPIFY_SHOP_URL } from "../constants/productConfig";
+import { SHOPIFY_SHOP_URL } from "../../../config/site";
+import { getProductConfig } from "../constants/productConfig";
 
 export type ProductGlitterValue = number | string | null | undefined;
 

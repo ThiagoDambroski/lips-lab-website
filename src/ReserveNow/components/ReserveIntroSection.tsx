@@ -1,4 +1,4 @@
-import fristImage from "../../assets/reserve now frist image.png";
+import fristImage from "../../assets/reserve now frist image.webp";
 import { openBookingPage } from "../../utils/booking";
 
 export default function ReserveIntroSection() {

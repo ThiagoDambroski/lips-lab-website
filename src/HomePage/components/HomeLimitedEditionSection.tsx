@@ -1,9 +1,9 @@
 import { NavLink } from "react-router-dom";
 import { ROUTES } from "../../config/routes";
-import lipsPattern from "../../assets/libs back light.png";
+import lipsPattern from "../../assets/libs back light.webp";
 import tirondsMain from "../../assets/tironds-campaign/tironds-6366.webp";
 import tirondsLab from "../../assets/tironds-campaign/tironds-6268.webp";
-import collaborationLogo from "../../assets/lipslab-tironds-logo.png";
+import collaborationLogo from "../../assets/lipslab-tironds-logo.webp";
 
 export default function HomeLimitedEditionSection() {
   return (
@@ -19,8 +19,10 @@ export default function HomeLimitedEditionSection() {
           <img
             className="home-limited-edition__logo"
             src={collaborationLogo}
+            width={545}
+            height={443}
             alt="Lips Lab x Tironds"
-            loading="lazy"
+            loading="eager"
             decoding="async"
           />
           <NavLink className="home-limited-edition__button" to={`${ROUTES.products}#tironds-products`}>
@@ -31,8 +33,11 @@ export default function HomeLimitedEditionSection() {
         <div className="home-limited-edition__photo home-limited-edition__photo--main">
           <img
             src={tirondsMain}
+            width={1600}
+            height={2400}
+            fetchPriority="high"
             alt="Participante da edição limitada na Lips Lab"
-            loading="lazy"
+            loading="eager"
             decoding="async"
           />
         </div>
@@ -40,8 +45,10 @@ export default function HomeLimitedEditionSection() {
         <div className="home-limited-edition__photo home-limited-edition__photo--lab">
           <img
             src={tirondsLab}
+            width={1600}
+            height={2400}
             alt="Criação da edição limitada na Lips Lab"
-            loading="lazy"
+            loading="eager"
             decoding="async"
           />
         </div>

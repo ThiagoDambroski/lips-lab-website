@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../Navbar/Navbar";
-import giftCardImg from "../assets/giftBox.png";
-import giftBanner from "../assets/giftBoxBanner.png";
+import giftCardImg from "../assets/giftBox.webp";
+import giftBanner from "../assets/giftBoxBanner.webp";
 import GiftOptionSelector from "./components/GiftOptionSelector";
 import GiftPersonalizationModal from "./components/GiftPersonalizationModal";
 import { DIGITAL_VARIANT_BY_GIFT_OPTION, formatGiftPrice, GIFT_OPTION_LABEL_BY_OPTION, PRICE_BY_GIFT_OPTION, VARIANT_BY_GIFT_OPTION, type GiftOption } from "./constants/giftCardOptions";

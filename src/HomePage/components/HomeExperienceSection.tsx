@@ -1,7 +1,7 @@
 import { NavLink } from "react-router-dom";
 import LibsCards from "../LibsCards";
 import { ROUTES } from "../../config/routes";
-import backLibs from "../../assets/libs back.png";
+import backLibs from "../../assets/libs back.webp";
 import { homeSteps } from "../../data/homeContent";
 
 export default function HomeExperienceSection() {

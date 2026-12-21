@@ -1,6 +1,6 @@
 import glossImage from "../assets/gloss.png";
-import batomImage from "../assets/final batom create.png";
-import glossTexture from "../assets/gloss-background.png";
+import batomImage from "../assets/final batom create.webp";
+import glossTexture from "../assets/gloss-background.webp";
 
 export type ProductsPageProductId = "gloss" | "batom";
 

@@ -1,9 +1,9 @@
 import React, { type JSX } from "react";
 import type { TypesOptions } from "./Types";
-import batomComeia from "../../assets/batomComeia.png";
-import batomFinal from "../../assets/final batom create.png";
-import comeiaTip from "../../assets/comeia tip.png";
-import lisaTip from "../../assets/lisa tip.png";
+import batomComeia from "../../assets/batomComeia.webp";
+import batomFinal from "../../assets/final batom create.webp";
+import comeiaTip from "../../assets/comeia tip.webp";
+import lisaTip from "../../assets/lisa tip.webp";
 import "../../styles/BatomFormat.css";
 
 type BatomFormatProps = {

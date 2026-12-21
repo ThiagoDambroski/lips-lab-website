@@ -1,9 +1,9 @@
 import type { CSSProperties } from "react";
 import type { TypesOptions } from "../Types";
-import glossWhioutImage from "../../../assets/gloss whiout.png";
-import batomBaseNoTip from "../../../assets/batom_base_no_tip.png";
-import batomTipMaskAlpha from "../../../assets/batom_tip_shading2.png";
-import batomTipShading from "../../../assets/batom_tip_shading2.png";
+import glossWhioutImage from "../../../assets/gloss whiout.webp";
+import batomBaseNoTip from "../../../assets/batom_base_no_tip.webp";
+import batomTipMaskAlpha from "../../../assets/batom_tip_shading2.webp";
+import batomTipShading from "../../../assets/batom_tip_shading2.webp";
 
 export type ColorPreviewProps = {
   type: TypesOptions;

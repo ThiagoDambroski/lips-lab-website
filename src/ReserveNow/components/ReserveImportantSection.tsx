@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { ROUTES } from "../../config/routes";
-import secondImage from "../../assets/friends reserve now.png";
+import secondImage from "../../assets/friends reserve now.webp";
 import { reserveImportantItems, reserveToleranceText } from "../../data/reserveContent";
 
 export default function ReserveImportantSection() {

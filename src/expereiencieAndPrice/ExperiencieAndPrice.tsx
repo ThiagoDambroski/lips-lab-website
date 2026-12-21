@@ -7,8 +7,8 @@ import { experienceProducts, includedItems } from "../data/experienceContent";
 import { openBookingPage } from "../utils/booking";
 import libsIncluso from "../assets/incuido-libs.svg";
 import ribbonImg from "../assets/ribbon experiencie.png";
-import libsBackground from "../assets/libs back.png";
-import holdingGloss from "../assets/dani holding gloss.png";
+import libsBackground from "../assets/libs back.webp";
+import holdingGloss from "../assets/dani holding gloss.webp";
 import "../styles/ExperiencieAndPrice.css";
 
 function ExperiencieAndPrice() {

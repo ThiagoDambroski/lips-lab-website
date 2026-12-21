@@ -37,6 +37,14 @@ export type TypesOptions = undefined | "gloss" | "batom";
 
 export type BaseOptions = "none" | "BRILHO INTENSO" | "BASE MÁGICA";
 
+export type EsenceOptions =
+  | "none"
+  | "Especiarias Exóticas"
+  | "Baunilha"
+  | "Cappuccino"
+  | "LARANJA E FLOR DE MIMOSA"
+  | "Chocolate";
+
 export type SmelltOptions =
   | "none"
   | "Chocolate"

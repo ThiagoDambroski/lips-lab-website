@@ -7,7 +7,7 @@ import type { ProductConfig } from "../constants/productConfig";
 import type { CreateBatomActions, CreateBatomState } from "../hooks/useCreateBatomState";
 import ColorPreview from "./ColorPreview";
 import ProductPreview from "./ProductPreview";
-import libsBackground from "../../../assets/libs back.png";
+import libsBackground from "../../../assets/libs back.webp";
 
 export type CreationStepsProps = {
   state: CreateBatomState;

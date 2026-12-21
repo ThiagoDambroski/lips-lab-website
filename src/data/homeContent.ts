@@ -3,9 +3,9 @@ import circlesPink from "../assets/colorsVib.svg";
 import circlesNude from "../assets/colorsNude.svg";
 import circlesExpressive from "../assets/colorsExp.svg";
 import collageRed from "../assets/colageVer.jpg";
-import collagePink from "../assets/collageVib.png";
+import collagePink from "../assets/collageVib.webp";
 import collageNude from "../assets/colageNude.svg";
-import collageExpressive from "../assets/colageExp.png";
+import collageExpressive from "../assets/colageExp.webp";
 import type { Slide } from "../HomePage/ToneCarousel";
 
 export type HomeStep = {

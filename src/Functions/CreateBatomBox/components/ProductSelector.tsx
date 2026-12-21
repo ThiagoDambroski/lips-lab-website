@@ -1,6 +1,6 @@
 import type { ProductKey } from "../constants/productConfig";
 import { PRODUCT_SELECTOR_ITEMS } from "../constants/productSelectorItems";
-import libsBackground from "../../../assets/libs back.png";
+import libsBackground from "../../../assets/libs back.webp";
 
 export type ProductSelectorProps = {
   onSelectProduct: (type: ProductKey) => void;

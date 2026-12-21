@@ -3,7 +3,7 @@ import Navbar from "../Navbar/Navbar";
 import FaqQuestionItem from "./components/FaqQuestionItem";
 import { faqItems } from "../data/faqItems";
 import mockUp from "../assets/fqaImage.jpg";
-import bckLibs from "../assets/libs back.png";
+import bckLibs from "../assets/libs back.webp";
 import ribbonImg from "../assets/perguntasFrequentes.svg";
 import { CONTACT_EMAIL } from "../config/site";
 import "../styles/Faq.css";
