@@ -91,8 +91,6 @@
 .nav-2 ul li .nav-logo {
   padding-left: 15px;
   width: 50%;
-  -webkit-filter: brightness(0) saturate(100%) invert(17%) sepia(96%) saturate(7486%) hue-rotate(342deg) brightness(93%) contrast(96%);
-          filter: brightness(0) saturate(100%) invert(17%) sepia(96%) saturate(7486%) hue-rotate(342deg) brightness(93%) contrast(96%);
 }
 
 .nav-2 ul div {

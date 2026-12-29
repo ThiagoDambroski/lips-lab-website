@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
+import brandLogo from "../assets/brand-logo.png";
 import logo from "../assets/logo.png";
 import { mainNavigationLinks, ROUTES } from "../config/routes";
 import "../styles/NavBar.css";
@@ -21,7 +22,7 @@ function Navbar({ css = 0 }: NavbarProps) {
       <ul className="nav-list">
         <li className="nav-logo-item">
           <NavLink to={ROUTES.home} onClick={closeMenu} aria-label="Ir para a página inicial Lips Lab">
-            <img src={logo} alt="Lips Lab" className="nav-logo"  decoding="async"  loading="eager" />
+            <img src={isNav2 ? brandLogo : logo} alt="Lips Lab" className="nav-logo"  decoding="async"  loading="eager" />
           </NavLink>
         </li>
 
