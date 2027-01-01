@@ -236,3 +236,30 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 767px) {
+  .cart-page {
+    min-height: auto;
+    padding: 2rem 1rem 3rem;
+    gap: 1.5rem;
+  }
+
+  .cart-page h1 {
+    font-size: clamp(1.75rem, 8vw, 2.6rem);
+  }
+
+  .cart-item {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  .cart-item-detail {
+    flex-wrap: wrap;
+  }
+
+  .cart-total,
+  .cart-actions {
+    margin-top: 0;
+  }
+}

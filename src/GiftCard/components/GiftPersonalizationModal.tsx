@@ -91,8 +91,8 @@ export default function GiftPersonalizationModal({
                 value={giftProps.deliveryMethod}
                 onChange={(event) => onChange({ ...giftProps, deliveryMethod: event.target.value as GiftProperties["deliveryMethod"] })}
               >
-                <option value="physical">Entrega física ou levantamento (no checkout)</option>
-                <option value="email">Envio por e-mail (até 48 horas)</option>
+                <option value="physical">Em casa ou na loja</option>
+                <option value="email">Por e-mail (até 48 h)</option>
               </select>
             </label>
           )}
@@ -105,8 +105,8 @@ export default function GiftPersonalizationModal({
                   value={giftProps.emailDestination}
                   onChange={(event) => onChange({ ...giftProps, emailDestination: event.target.value as GiftProperties["emailDestination"] })}
                 >
-                  <option value="buyer">Para mim (e-mail utilizado no checkout)</option>
-                  <option value="recipient">Diretamente para o destinatário</option>
+                  <option value="buyer">Para mim (e-mail da compra)</option>
+                  <option value="recipient">Para o destinatário</option>
                 </select>
               </label>
 

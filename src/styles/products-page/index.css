@@ -1,5 +1,4 @@
 .products-page {
-  min-height: 100vh;
   background: #fff8fb;
   color: #111111;
   overflow-x: hidden;
@@ -4298,5 +4297,11 @@
   .miranda-product-page__visual {
     min-height: 320px;
     padding: 22px;
+  }
+}
+
+@media (max-width: 767px) {
+  .products-page__selection {
+    padding-block: clamp(16px, 5vw, 36px) clamp(36px, 10vw, 56px);
   }
 }

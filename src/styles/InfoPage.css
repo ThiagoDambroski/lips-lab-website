@@ -1,4 +1,12 @@
-@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap");
+@font-face {
+  font-family: 'Archivo Black';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../assets/fonts/archivo-black/archivo-black-latin-400-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
 .info-page {
   width: 100%;
   min-height: 100vh;
@@ -98,9 +106,13 @@
 }
 
 @media (min-width: 320px) and (max-width: 767px) {
+  .info-page {
+    min-height: auto;
+    overflow-wrap: anywhere;
+  }
   .info-title {
     text-align: center;
-    font-size: 7vw;
+    font-size: min(7vw, 36px);
   }
   .info-breadcrumb {
     text-align: center;
@@ -110,12 +122,12 @@
     padding: 1rem;
   }
   .info-content li {
-    font-size: 3.2vw;
+    font-size: clamp(14px, 3.2vw, 16px);
   }
   .info-content p {
-    font-size: 3vw;
+    font-size: clamp(14px, 3vw, 16px);
   }
   .info-content h2 {
-    font-size: 5vw;
+    font-size: clamp(17px, 5vw, 22px);
   }
 }

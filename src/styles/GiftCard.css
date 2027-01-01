@@ -524,6 +524,14 @@
 }
 
 @media (min-width: 320px) and (max-width: 767px) {
+  .gift-modal__card,
+  .gift-modal__field,
+  .gift-modal__field select {
+    min-width: 0;
+  }
+  .gift-modal__field select {
+    padding-inline: 8px;
+  }
   .gift-modal__card {
     border-radius: 18px;
     padding: 16px 14px 14px;
