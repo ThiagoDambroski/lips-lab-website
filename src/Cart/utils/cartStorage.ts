@@ -1,3 +1,5 @@
+import { PRODUCT_VISIBILITY } from "../../config/productVisibility";
+import { MIRANDA_PACK_SHOPIFY_VARIANT_IDS, TIRONDS_SHOPIFY_PRODUCTS } from "../../config/productsShopify";
 import { CART_STORAGE_KEY } from "../constants/cartConfig";
 import { DIGITAL_VARIANT_BY_GIFT_OPTION, GIFT_OPTION_LABEL_BY_OPTION, PRICE_BY_GIFT_OPTION, VARIANT_BY_GIFT_OPTION, giftOptions } from "../../GiftCard/constants/giftCardOptions";
 import { buildCartDescription } from "./cartItems";
@@ -32,6 +34,21 @@ function isCartItem(value: unknown): value is CartItem {
   );
 }
 
+const campaignProducts = Object.values(TIRONDS_SHOPIFY_PRODUCTS);
+const campaignVariants = new Set<string>([
+  ...Object.values(MIRANDA_PACK_SHOPIFY_VARIANT_IDS),
+  ...campaignProducts.flatMap(({ defaultVariantId, charmsVariantId }) =>
+    charmsVariantId ? [defaultVariantId, charmsVariantId] : [defaultVariantId],
+  ),
+]);
+
+function isVisible(item: CartItem) {
+  if (PRODUCT_VISIBILITY.catarinaMiranda) return true;
+  return !campaignProducts.some(({ productId }) => productId === item.shopifyProductId)
+    && !campaignVariants.has(item.shopifyVariantId ?? "")
+    && !item.details.some(detail => detail?.label === "Edição" && detail.value === "Lips Lab x Tiironds");
+}
+
 function synchronizeGiftPrice(item: CartItem): CartItem {
   if (item.source !== "gift-card") return item;
 
@@ -63,9 +80,10 @@ export function readCartItems() {
   if (!Array.isArray(storedItems)) return [];
 
   const storedCartItems = storedItems.filter(isCartItem);
-  const currentCartItems = storedCartItems.map(synchronizeGiftPrice);
+  const currentCartItems = storedCartItems.filter(isVisible).map(synchronizeGiftPrice);
 
-  if (currentCartItems.some((item, index) => item !== storedCartItems[index])) {
+  if (currentCartItems.length !== storedCartItems.length ||
+      currentCartItems.some((item, index) => item !== storedCartItems[index])) {
     writeJsonStorage(localStorage, CART_STORAGE_KEY, currentCartItems);
   }
 

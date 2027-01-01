@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
-import { Route, Routes } from "react-router-dom";
+import { PRODUCT_VISIBILITY } from "./config/productVisibility";
+import { Navigate, Route, Routes } from "react-router-dom";
 import AppProvider from "./Contexts/AppProvider";
 import Footer from "./footer/Footer";
 import HomePage from "./HomePage/HomePage";
@@ -12,7 +13,9 @@ const ReserveNow = lazy(() => import("./ReserveNow/ReserveNow"));
 const OnlineExperiencie = lazy(() => import("./OnlineExperiencie/OnlineExperiencie"));
 const ExperiencieAndPrice = lazy(() => import("./expereiencieAndPrice/ExperiencieAndPrice"));
 const ProductsPage = lazy(() => import("./pages/ProductsPage"));
-const MirandaProductPage = lazy(() => import("./pages/MirandaProductPage"));
+const MirandaProductPage = PRODUCT_VISIBILITY.catarinaMiranda
+  ? lazy(() => import("./pages/MirandaProductPage"))
+  : () => <Navigate to={ROUTES.products} replace />;
 const Faq = lazy(() => import("./Faq/Faq"));
 const GiftCard = lazy(() => import("./GiftCard/GiftCard"));
 const CartPage = lazy(() => import("./Cart/CartPage"));

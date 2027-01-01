@@ -13,6 +13,7 @@ import { SYMBOL_OPTIONS, type SymbolOption } from "../Functions/CreateBatomBox/c
 import { allColors, additiveOptions, glitterOptions, smellOptions } from "../Functions/CreateBatomBox/data/builderOptions";
 import type { AdditivesOptions, SmelltOptions } from "../Functions/CreateBatomBox/Types";
 import { productsPageItems, PRODUCT_EXTRA_PRICE, type ProductsPageProduct, type ProductsPageProductId } from "../data/productsPageItems";
+import { PRODUCT_VISIBILITY } from "../config/productVisibility";
 import { mirandaProducts, type MirandaProduct } from "../data/mirandaProducts";
 import tirondsLogo from "../assets/lipslab-x-tironds-logo.png";
 import { useBodyScrollLock } from "../hooks/useBodyScrollLock";
@@ -265,7 +266,7 @@ function ProductsPage() {
   }, [state.selectedColorHexes.length]);
 
   useEffect(() => {
-    if (selectedProduct || location.hash !== "#tironds-products") return;
+    if (!PRODUCT_VISIBILITY.catarinaMiranda || selectedProduct || location.hash !== "#tironds-products") return;
 
     const frameId = window.requestAnimationFrame(() => {
       document.getElementById("tironds-products")?.scrollIntoView({
@@ -284,6 +285,7 @@ function ProductsPage() {
   };
 
   const handleAddMirandaProductToCart = (product: MirandaProduct) => {
+    if (!PRODUCT_VISIBILITY.catarinaMiranda) return;
     const details = [
       { label: "Edição", value: "Lips Lab x Tiironds" },
       { label: "Produto", value: product.collectionName.replace(/[“”]/g, "") },
@@ -492,67 +494,69 @@ function ProductSelection({
         ))}
       </div>
 
-      <section id="tironds-products" className="products-page__miranda-section" aria-label="Edição Lips Lab x Tiironds">
-        <img
-          src={tirondsLogo}
-          alt="Lips Lab x Tiironds"
-          className="products-page__miranda-logo"
-          loading="lazy"
-          decoding="async"
-        />
+      {PRODUCT_VISIBILITY.catarinaMiranda && (
+        <section id="tironds-products" className="products-page__miranda-section" aria-label="Edição Lips Lab x Tiironds">
+          <img
+            src={tirondsLogo}
+            alt="Lips Lab x Tiironds"
+            className="products-page__miranda-logo"
+            loading="lazy"
+            decoding="async"
+          />
 
-        <div className="products-page__miranda-grid">
-          {mirandaProducts.map((product) => (
-            <article
-              key={product.id}
-              className="products-page__miranda-card"
-              role="link"
-              tabIndex={0}
-              aria-label={`Ver ${product.collectionName} ${product.title}`}
-              onClick={() => onSelectMirandaProduct(product.id)}
-              onKeyDown={(event) => {
-                if (event.target !== event.currentTarget) return;
+          <div className="products-page__miranda-grid">
+            {mirandaProducts.map((product) => (
+              <article
+                key={product.id}
+                className="products-page__miranda-card"
+                role="link"
+                tabIndex={0}
+                aria-label={`Ver ${product.collectionName} ${product.title}`}
+                onClick={() => onSelectMirandaProduct(product.id)}
+                onKeyDown={(event) => {
+                  if (event.target !== event.currentTarget) return;
 
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  onSelectMirandaProduct(product.id);
-                }
-              }}
-            >
-              <div className="products-page__miranda-image-box">
-                <img
-                  src={product.image}
-                  alt={product.imageAlt}
-                  className="products-page__miranda-image"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    onSelectMirandaProduct(product.id);
+                  }
+                }}
+              >
+                <div className="products-page__miranda-image-box">
+                  <img
+                    src={product.image}
+                    alt={product.imageAlt}
+                    className="products-page__miranda-image"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
 
-              <div className="products-page__miranda-content">
-                <h2 className="products-page__miranda-title">
-                  <span>{product.collectionName}</span>
-                  <span>{product.title}</span>
-                </h2>
-                <span className="products-page__miranda-line" aria-hidden="true" />
-                <p className="products-page__miranda-price">{formatPrice(product.price).replace(",00", "")}</p>
+                <div className="products-page__miranda-content">
+                  <h2 className="products-page__miranda-title">
+                    <span>{product.collectionName}</span>
+                    <span>{product.title}</span>
+                  </h2>
+                  <span className="products-page__miranda-line" aria-hidden="true" />
+                  <p className="products-page__miranda-price">{formatPrice(product.price).replace(",00", "")}</p>
 
-                <button
-                  type="button"
-                  className="products-page__button products-page__miranda-button"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    onAddMirandaProductToCart(product);
-                  }}
-                >
-                  <span>Adicionar ao carrinho</span>
-                  <span className="products-page__button-arrow" aria-hidden="true">›</span>
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+                  <button
+                    type="button"
+                    className="products-page__button products-page__miranda-button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onAddMirandaProductToCart(product);
+                    }}
+                  >
+                    <span>Adicionar ao carrinho</span>
+                    <span className="products-page__button-arrow" aria-hidden="true">›</span>
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
     </section>
   );
 }

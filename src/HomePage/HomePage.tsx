@@ -1,3 +1,4 @@
+import { PRODUCT_VISIBILITY } from "../config/productVisibility";
 import Marquee from "react-fast-marquee";
 import ToneCarousel from "./ToneCarousel";
 import Navbar from "../Navbar/Navbar";
@@ -18,7 +19,7 @@ function HomePage() {
           PELA PRIMEIRA VEZ EM PORTUGAL &nbsp; PELA PRIMEIRA VEZ EM PORTUGAL &nbsp; PELA PRIMEIRA VEZ EM PORTUGAL &nbsp; PELA PRIMEIRA VEZ EM PORTUGAL &nbsp; PELA PRIMEIRA VEZ EM PORTUGAL &nbsp;
         </Marquee>
 
-        <HomeLimitedEditionSection />
+        {PRODUCT_VISIBILITY.catarinaMiranda && <HomeLimitedEditionSection />}
         <HomeExperienceSection />
         <HomeProductsBanner />
         <HomeBookingSection />
