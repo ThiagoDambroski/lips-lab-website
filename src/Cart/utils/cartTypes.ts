@@ -12,6 +12,9 @@ export type CartItem = {
   quantity: number;
   unitPrice: number;
   shopifyVariantId: string | null;
+  selection?:
+    | { kind: "reorder"; product: string }
+    | { kind: "voucher"; amount: number; boxed: boolean; digital: boolean };
   shopifyProductId?: string | null;
   shopifyExcludedVariantIds?: string[];
   description: string;

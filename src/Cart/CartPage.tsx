@@ -38,7 +38,14 @@ function CartPage() {
     try {
       const checkoutUrl = await createShopifyCheckoutUrl(items);
       window.location.assign(checkoutUrl);
-    } catch {
+    } catch (reason) {
+      if (items.some((item) => item.selection)) {
+        setBuyError(
+          reason instanceof Error ? reason.message : "Não foi possível confirmar os artigos no Shopify.",
+        );
+        setIsBuying(false);
+        return;
+      }
       try {
         window.location.assign(await buildShopifyCartFallbackUrl(items));
       } catch (error) {
@@ -66,7 +73,7 @@ function CartPage() {
   return (
     <>
       <Navbar css={1} />
-    
+
       <main id="main-content" className="cart-page">
         <h1>O teu carrinho</h1>
 

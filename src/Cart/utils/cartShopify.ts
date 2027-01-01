@@ -1,5 +1,8 @@
 import { SHOPIFY_SHOP_URL } from "../../config/site";
-import { DIGITAL_VARIANT_BY_GIFT_OPTION } from "../../GiftCard/constants/giftCardOptions";
+import {
+  DIGITAL_VARIANT_BY_GIFT_OPTION,
+  VARIANT_BY_GIFT_OPTION,
+} from "../../GiftCard/constants/giftCardOptions";
 import type { CartItem } from "./cartTypes";
 
 const STOREFRONT_API_VERSION = "2026-07";
@@ -89,7 +92,80 @@ async function fetchStorefrontGraphQl<T>(query: string, variables: Record<string
   return response.json() as Promise<T>;
 }
 
+const VARIANT_FIELDS = "id availableForSale requiresShipping price { amount currencyCode }";
+
+type StoreVariant = {
+  id: string;
+  availableForSale: boolean;
+  requiresShipping: boolean;
+  price: { amount: string; currencyCode: string };
+};
+
+async function resolveSelection(item: CartItem) {
+  const selection = item.selection;
+  if (!selection) throw new Error("Falta a seleção do artigo.");
+  const gift = selection.kind === "voucher" ? selection : null;
+  const digital = gift?.digital ?? false;
+  const invalid = new Error(
+    "Não foi possível confirmar o preço ou a entrega de " +
+      item.name +
+      ". Contacta a Lips Lab antes de concluir a compra.",
+  );
+  if (!Number.isInteger(item.quantity) || item.quantity < 1 || digital !== hasEmailVoucher([item]))
+    throw invalid;
+  if (
+    gift &&
+    ((gift.boxed && digital) ||
+      !Number.isInteger(gift.amount) ||
+      gift.amount < 20 ||
+      gift.amount > 300 ||
+      Math.round(item.unitPrice * 100) !== gift.amount * 100 + (gift.boxed ? 799 : 0))
+  )
+    throw invalid;
+  const options =
+    selection.kind === "reorder"
+      ? [{ name: "Produto", value: selection.product }]
+      : [
+          { name: "Valor", value: String(selection.amount) },
+          ...(digital ? [] : [{ name: "Caixa", value: selection.boxed ? "Sim" : "Não" }]),
+        ];
+  const variantQuery = `variantBySelectedOptions(selectedOptions:$options) { ${VARIANT_FIELDS} }`;
+  const anchor = digital ? DIGITAL_VARIANT_BY_GIFT_OPTION.single : VARIANT_BY_GIFT_OPTION.single;
+  const productQuery = gift
+    ? `node(id:"gid://shopify/ProductVariant/${anchor}") { ... on ProductVariant { product { ${variantQuery} } } }`
+    : `product(handle:"recriar") { ${variantQuery} }`;
+  type Product = { variantBySelectedOptions?: StoreVariant | null };
+  const result = await fetchStorefrontGraphQl<{
+    data?: { node?: { product?: Product }; product?: Product };
+    errors?: unknown[];
+  }>(`query SelectedVariant($options:[SelectedOptionInput!]!) { ${productQuery} }`, { options });
+  if (result.errors?.length) throw invalid;
+  let variant = (gift ? result.data?.node?.product : result.data?.product)?.variantBySelectedOptions;
+  if (!variant && gift && (gift.amount === 55 || gift.amount === 99)) {
+    const option = gift.amount === 55 ? "single" : "pack";
+    const id = digital
+      ? DIGITAL_VARIANT_BY_GIFT_OPTION[option]
+      : VARIANT_BY_GIFT_OPTION[
+          gift.boxed ? (option === "single" ? "experienceGiftBox" : "packGiftBox") : option
+        ];
+    const legacy = await fetchStorefrontGraphQl<{ data?: { node?: StoreVariant } }>(
+      `query OriginalVoucher($id:ID!) { node(id:$id) { ... on ProductVariant { ${VARIANT_FIELDS} } } }`,
+      { id: "gid://shopify/ProductVariant/" + id },
+    );
+    variant = legacy.data?.node;
+  }
+  if (
+    !variant?.availableForSale ||
+    variant.requiresShipping !== !digital ||
+    variant.price.currencyCode !== "EUR" ||
+    Math.round(Number(variant.price.amount) * 100) !== Math.round(item.unitPrice * 100)
+  )
+    throw invalid;
+  return getNumericShopifyId(variant.id);
+}
+
 async function resolveShopifyVariantId(item: CartItem) {
+  if (item.selection) return resolveSelection(item);
   if (item.shopifyVariantId) return item.shopifyVariantId;
 
   if (!item.shopifyProductId) {
@@ -121,9 +197,12 @@ async function resolveShopifyVariantId(item: CartItem) {
 }
 
 export function hasEmailVoucher(items: CartItem[]): boolean {
-  return items.some((item) =>
-    item.source === "gift-card" &&
-    item.details.some((detail) => detail.label === "Entrega pretendida" && detail.value.startsWith("Envio por e-mail")),
+  return items.some(
+    (item) =>
+      item.source === "gift-card" &&
+      item.details.some(
+        (detail) => detail.label === "Entrega pretendida" && detail.value.startsWith("Envio por e-mail"),
+      ),
   );
 }
 
@@ -133,9 +212,11 @@ function assertValidEmailVoucherVariants(items: CartItem[]) {
   );
 
   for (const item of items) {
-    if (!hasEmailVoucher([item])) continue;
+    if (item.selection || !hasEmailVoucher([item])) continue;
     if (!item.shopifyVariantId || !configuredVariantIds.has(item.shopifyVariantId)) {
-      throw new Error("O voucher por e-mail ainda não está configurado no Shopify. Remove-o do carrinho e seleciona entrega física ou levantamento.");
+      throw new Error(
+        "O voucher por e-mail ainda não está configurado no Shopify. Remove-o do carrinho e seleciona entrega física ou levantamento.",
+      );
     }
   }
 }

@@ -11,6 +11,7 @@ import { ROUTES } from "./config/routes";
 const ReserveNow = lazy(() => import("./ReserveNow/ReserveNow"));
 const OnlineExperiencie = lazy(() => import("./OnlineExperiencie/OnlineExperiencie"));
 const ExperiencieAndPrice = lazy(() => import("./expereiencieAndPrice/ExperiencieAndPrice"));
+const ReorderPage = lazy(() => import("./reorder/ReorderPage"));
 const ProductsPage = lazy(() => import("./pages/ProductsPage"));
 const MirandaProductPage = lazy(() => import("./pages/MirandaProductPage"));
 const Faq = lazy(() => import("./Faq/Faq"));
@@ -31,6 +32,7 @@ function App() {
           <Route path={ROUTES.reserve} element={<ReserveNow />} />
           <Route path={ROUTES.onlineExperience} element={<OnlineExperiencie />} />
           <Route path={ROUTES.experience} element={<ExperiencieAndPrice />} />
+          <Route path={ROUTES.reorder} element={<ReorderPage />} />
           <Route path={ROUTES.products} element={<ProductsPage />} />
           <Route path={ROUTES.mirandaProduct} element={<MirandaProductPage />} />
           <Route path={ROUTES.faq} element={<Faq />} />

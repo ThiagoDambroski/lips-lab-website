@@ -26,6 +26,11 @@ export const seoByPath: Record<string, SeoConfig> = {
     description: "Conhece as etapas da experiência Lips Lab, o que está incluído e os preços para criar o teu produto personalizado.",
     path: ROUTES.experience,
   },
+  [ROUTES.reorder]: {
+    title: `Recria o teu produto | ${SITE_NAME}`,
+    description: "Volta a encomendar o teu batom ou lip gloss Lips Lab com a fórmula original.",
+    path: ROUTES.reorder,
+  },
   [ROUTES.products]: {
     title: `Produtos | ${SITE_NAME}`,
     description: "Compra produtos Lips Lab personalizados, incluindo batons, lip gloss e extras para criares uma fórmula única.",

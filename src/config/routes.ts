@@ -2,6 +2,7 @@ export const ROUTES = {
   home: "/",
   reserve: "/reserve",
   experience: "/experiencie",
+  reorder: "/recriar",
   products: "/products",
   mirandaProduct: "/products/miranda/:productId",
   onlineExperience: "/create",

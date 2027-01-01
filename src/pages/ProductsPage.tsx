@@ -1,3 +1,4 @@
+import ReorderBanner from "../reorder/ReorderBanner";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Navbar from "../Navbar/Navbar";
@@ -492,6 +493,7 @@ function ProductSelection({
         ))}
       </div>
 
+      <ReorderBanner />
       <section id="tironds-products" className="products-page__miranda-section" aria-label="Edição Lips Lab x Tiironds">
         <img
           src={tirondsLogo}

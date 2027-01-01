@@ -1,0 +1,47 @@
+.lab-flow .reorder-products {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(5px, 1vw, 12px);
+}
+
+.lab-flow .reorder-products label {
+  min-width: 0;
+  padding-inline: 2px;
+  font-size: clamp(14px, 3.8vw, 17px);
+}
+
+.lab-flow .reorder-products img {
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.lab-flow .foundation {
+  clip-path: polygon(
+    31% 4%,
+    34% 3.3%,
+    48% 2.7%,
+    65% 3.1%,
+    69.3% 4%,
+    69.3% 37.4%,
+    71% 38.3%,
+    71% 91%,
+    70% 92.5%,
+    65% 94%,
+    56% 95.1%,
+    45% 95.1%,
+    36% 94.2%,
+    31% 93%,
+    29% 91%,
+    29% 38.3%,
+    31% 37.4%
+  );
+}
+
+.lab-flow .lot-help img.foundation {
+  clip-path: inset(0 19% 5% round 0 0 12px 12px);
+}
+
+@media (max-width: 380px) {
+  .lab-flow .reorder-products img {
+    height: 85px;
+  }
+}

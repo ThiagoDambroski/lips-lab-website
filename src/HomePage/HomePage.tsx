@@ -1,3 +1,4 @@
+import ReorderBanner from "../reorder/ReorderBanner";
 import Marquee from "react-fast-marquee";
 import ToneCarousel from "./ToneCarousel";
 import Navbar from "../Navbar/Navbar";
@@ -20,6 +21,7 @@ function HomePage() {
 
         <HomeLimitedEditionSection />
         <HomeExperienceSection />
+        <ReorderBanner />
         <HomeProductsBanner />
         <HomeBookingSection />
         <ToneCarousel slides={toneSlides} />
